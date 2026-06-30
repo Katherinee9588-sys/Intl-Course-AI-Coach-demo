@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intl-Course-AI-Coach Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Intl-Course-AI-Coach</p>
+        <h1>Exam Intelligence Agent</h1>
+        <p class="subtitle">
+          From official paper and mark scheme to examiner-level reasoning, decisive points, and common traps.
+        </p>
+      </div>
+      <div class="badge">CIE AS Chemistry 9701/12 F/M/25</div>
+    </header>
+
+    <section class="product-shell">
+      <div class="shell-header">
+        <p class="eyebrow">Course Navigator</p>
+        <h2>Choose curriculum path before entering the exam report</h2>
+        <p>
+          The current MVP starts with CAIE AS Chemistry, while the architecture is designed for
+          CAIE, Edexcel, AQA, IB, AP, OSSD and more.
+        </p>
+      </div>
+
+      <div class="navigator-grid">
+        <label>
+          Exam Board
+          <select id="navExamBoard">
+            <option value="CAIE">CAIE</option>
+            <option value="Edexcel" disabled>Edexcel - planned</option>
+            <option value="AQA" disabled>AQA - planned</option>
+            <option value="IB" disabled>IB - planned</option>
+            <option value="AP" disabled>AP - planned</option>
+            <option value="OSSD" disabled>OSSD - planned</option>
+          </select>
+        </label>
+
+        <label>
+          Level
+          <select id="navLevel">
+            <option value="AS">AS Level</option>
+            <option value="A2" disabled>A Level / A2 - planned</option>
+            <option value="IGCSE" disabled>IGCSE - planned</option>
+            <option value="O Level" disabled>O Level - planned</option>
+            <option value="IB Group" disabled>IB Group - planned</option>
+          </select>
+        </label>
+
+        <label>
+          Subject
+          <select id="navSubject">
+            <option value="Chemistry">Chemistry</option>
+            <option value="Mathematics" disabled>Mathematics - planned</option>
+            <option value="Biology" disabled>Biology - planned</option>
+            <option value="Economics" disabled>Economics - planned</option>
+            <option value="Computer Science" disabled>Computer Science - planned</option>
+          </select>
+        </label>
+
+        <label>
+          Paper
+          <select id="navPaperSelect"></select>
+        </label>
+      </div>
+
+      <div class="shell-actions">
+        <button id="openSelectedPaperButton">Open Selected Paper</button>
+        <span>Current demo bank: CAIE AS Chemistry 9701 Paper 12</span>
+      </div>
+    </section>
+
+    <section class="capability-grid">
+      <article>
+        <p class="capability-label">Input</p>
+        <h3>Photo Question Search</h3>
+        <p>Upload question image or paste OCR text, then match it against the structured question bank.</p>
+      </article>
+
+      <article>
+        <p class="capability-label">Database</p>
+        <h3>Past Paper Intelligence Bank</h3>
+        <p>Official papers, mark schemes, teacher reasoning notes and structured master records.</p>
+      </article>
+
+      <article>
+        <p class="capability-label">Learning</p>
+        <h3>Knowledge-point Finder</h3>
+        <p>Locate questions by syllabus node, topic tag, difficulty profile and common trap type.</p>
+      </article>
+
+      <article>
+        <p class="capability-label">Practice</p>
+        <h3>Smart Paper Generator</h3>
+        <p>Future module for difficulty-based paper generation and personalised weak-topic drilling.</p>
+      </article>
+    </section>
+
+    <section class="status-bar">
+      <div>
+        <strong>80</strong>
+        <span>questions indexed</span>
+      </div>
+      <div>
+        <strong>2</strong>
+        <span>papers aligned</span>
+      </div>
+      <div>
+        <strong>40+</strong>
+        <span>teacher explanations</span>
+      </div>
+      <div>
+        <strong>MVP</strong>
+        <span>photo-to-report pipeline</span>
+      </div>
+    </section>
+
+    <section class="pipeline-card">
+      <div>
+        <p class="eyebrow">MVP Data Pipeline</p>
+        <h2>Official Paper + Mark Scheme + Teacher Reasoning</h2>
+        <p>
+          The current MVP converts official exam materials and teacher explanations into a structured
+          Exam Intelligence Report, enabling answer alignment, examiner intent reconstruction,
+          decisive point extraction, similar pattern matching, and common trap analysis.
+        </p>
+      </div>
+      <div class="pipeline-steps">
+        <span>Question Paper</span>
+        <span>Mark Scheme</span>
+        <span>Teacher Notes</span>
+        <span>Exam Report</span>
+      </div>
+    </section>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="photo-search-box">
+          <p class="eyebrow">Photo Question Search</p>
+          <h3>Upload a question image</h3>
+          <p class="muted">
+            MVP pipeline: upload image preview → simulated OCR text → question bank matching → Exam Intelligence Report.
+          </p>
+
+          <input id="imageUpload" type="file" accept="image/*" />
+          <img id="imagePreview" class="image-preview" alt="Uploaded question preview" />
+
+          <label class="field-label" for="ocrQueryInput">OCR/Text Query</label>
+          <textarea id="ocrQueryInput" rows="3">limiting reagent stoichiometry malachite nitric acid</textarea>
+
+          <button id="analyzeImageButton">Search from OCR/Text</button>
+
+          <div id="pipelineStatus" class="pipeline-status"></div>
+          <div id="searchResults" class="search-results"></div>
+        </section>
+
+        <h2>Questions</h2>
+        <p class="muted">Choose a question to generate an intelligence report.</p>
+
+        <label class="field-label" for="paperSelect">Select Paper</label>
+        <select id="paperSelect"></select>
+
+        <div class="quick-buttons">
+          <button data-question="q1">Q1</button>
+          <button data-question="q2">Q2</button>
+          <button data-question="q3">Q3</button>
+          <button data-question="q10">Q10</button>
+          <button data-question="q20">Q20</button>
+        </div>
+
+        <div class="input-row">
+          <input id="questionInput" type="text" value="q2" />
+          <button id="loadButton">Load</button>
+        </div>
+
+        <section class="agent-box">
+          <h3>Agent Workflow</h3>
+          <ol id="agentSteps"></ol>
+        </section>
+      </aside>
+
+      <section class="report">
+        <div class="report-header">
+          <div>
+            <p class="eyebrow">Structured Report</p>
+            <h2 id="questionTitle">Question</h2>
+          </div>
+          <div class="answer-card">
+            <span>Official Answer</span>
+            <strong id="officialAnswer">-</strong>
+          </div>
+        </div>
+
+        <div class="grid">
+          <section class="card wide">
+            <h3>Question Text</h3>
+            <pre id="questionText">Load a question to begin.</pre>
+            <p id="visualNotice" class="visual-notice"></p>
+          </section>
+
+          <section class="card">
+            <h3>Options</h3>
+            <div id="options"></div>
+          </section>
+
+          <section class="card">
+            <h3>Knowledge Points</h3>
+            <div id="knowledgePoints"></div>
+          </section>
+
+          <section class="card wide">
+            <h3>Learning Map</h3>
+            <div id="learningMap"></div>
+          </section>
+
+          <section class="card wide">
+            <h3>Curriculum Alignment</h3>
+            <div id="curriculumAlignment"></div>
+          </section>
+
+          <section class="card wide">
+            <h3>What the Question Is Asking</h3>
+            <p id="questionGoal"></p>
+          </section>
+
+          <section class="card wide">
+            <h3>Teacher Explanation</h3>
+            <div id="teacherExplanation"></div>
+          </section>
+
+          <section class="card">
+            <h3>Decisive Point</h3>
+            <p id="decisivePoint"></p>
+          </section>
+
+          <section class="card">
+            <h3>Common Traps</h3>
+            <p id="commonTraps"></p>
+          </section>
+
+          <section class="card wide">
+            <h3>Examiner Intent</h3>
+            <p id="examinerIntent"></p>
+          </section>
+
+          <section class="card wide">
+            <h3>Exam Strategy Summary</h3>
+            <p id="examStrategy"></p>
+          </section>
+
+          <section class="card wide">
+            <h3>Similar Exam Patterns</h3>
+            <div id="similarQuestions"></div>
+          </section>
+
+          <section class="card wide">
+            <h3>Source Trace</h3>
+            <div id="sourceTrace"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

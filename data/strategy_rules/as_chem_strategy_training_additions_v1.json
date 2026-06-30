@@ -1,0 +1,163 @@
+{
+  "schema_version": "as_chem_strategy_training_additions_v1.0",
+  "purpose": "User teacher-note derived AS Chemistry strategy rules for Exam Intelligence layer.",
+  "source_basis": [
+    "AS notes PDFs uploaded by user",
+    "organic reaction map screenshots uploaded by user",
+    "teacher verbal strategy notes"
+  ],
+  "modules": {
+    "organic_reaction_map": {
+      "description": "Functional-group transformation graph for AS organic chemistry.",
+      "rules": [
+        {
+          "rule_id": "ORG_ALKENE_ELECTROPHILIC_ADDITION",
+          "trigger": "C=C / alkene / bromine water / HX / steam hydration",
+          "strategy": "When reactant has C=C, first consider electrophilic addition unless the condition suggests oxidation or polymerisation.",
+          "teacher_note": "看到 C=C，不要先乱写 product；先问条件是什么：Br2/HX/H2O 是 addition，KMnO4 是 oxidation，polymerisation 是 monomer-to-polymer。",
+          "exam_preference": "CAIE often tests whether students connect reagent condition to product type, not just whether they know alkene is reactive."
+        },
+        {
+          "rule_id": "ORG_CARBONYL_NUCLEOPHILIC_ADDITION",
+          "trigger": "C=O / aldehyde / ketone / HCN / CN-",
+          "strategy": "C=O double bond usually triggers nucleophilic addition in AS carbonyl questions.",
+          "teacher_note": "双键不一定都是 electrophilic addition：C=C 是 electrophilic addition；C=O 是 nucleophilic addition。",
+          "exam_preference": "Mechanism questions prefer attacking species and electron-pair movement, not vague 'addition'."
+        },
+        {
+          "rule_id": "ORG_HALOGENOALKANE_SUBSTITUTION_VS_ELIMINATION",
+          "trigger": "halogenoalkane + NaOH / ethanol / aqueous / heat / reflux",
+          "strategy": "Aqueous NaOH promotes nucleophilic substitution to alcohol; ethanolic NaOH + heat promotes elimination to alkene.",
+          "teacher_note": "看到 R-X + NaOH，不要直接写 alcohol；必须看 solvent：aq = substitution，ethanol + heat = elimination。",
+          "exam_preference": "CAIE likes using solvent/condition as the deciding point."
+        },
+        {
+          "rule_id": "ORG_ALCOHOL_DEHYDRATION",
+          "trigger": "alcohol + Al2O3 heat / conc H2SO4 heat / conc H3PO4 heat",
+          "strategy": "Alcohol can eliminate H2O to form alkene under dehydration conditions.",
+          "teacher_note": "R-OH 变 C=C，本质是 elimination/dehydration；条件是 Al2O3 heat 或 concentrated acid + heat。",
+          "exam_preference": "State reagent/condition, not only product."
+        },
+        {
+          "rule_id": "ORG_ESTERIFICATION_HYDROLYSIS_PAIR",
+          "trigger": "carboxylic acid + alcohol / ester / hydrolysis / reflux",
+          "strategy": "Esterification and hydrolysis are reversible pair transformations.",
+          "teacher_note": "看到 RCOOH + ROH 就想到 esterification；看到 ester + water/NaOH/acid 就想到 hydrolysis。",
+          "exam_preference": "For esterification: conc H2SO4 + heat under reflux. For hydrolysis: NaOH(aq) or dilute acid."
+        },
+        {
+          "rule_id": "ORG_OXIDATION_OF_ALKENE_SPLIT",
+          "trigger": "alkene + hot concentrated acidified KMnO4",
+          "strategy": "Oxidative cleavage of C=C depends on how many H atoms are attached to each alkene carbon.",
+          "teacher_note": "C=C 氧化裂解别死背一个 product：terminal CH2 can give CO2 + H2O；RCH= can give aldehyde then carboxylic acid under excess oxidation；R2C= gives ketone。",
+          "exam_preference": "CAIE tests product deduction from substitution pattern around C=C."
+        }
+      ]
+    },
+    "functional_group_tests": {
+      "description": "Observable-test rules for identifying AS functional groups.",
+      "rules": [
+        {
+          "test": "Br2(aq) / bromine water",
+          "positive_for": [
+            "alkene C=C"
+          ],
+          "observation": "orange to colourless / decolourises",
+          "teacher_strategy": "看到 decolourise bromine water，优先锁定 C=C。"
+        },
+        {
+          "test": "Na(s)",
+          "positive_for": [
+            "alcohol",
+            "carboxylic_acid"
+          ],
+          "observation": "bubbling due to H2 gas; solid disappears",
+          "teacher_strategy": "Na 只能说明有 acidic/protic H，不能单独区分 alcohol 和 carboxylic acid。"
+        },
+        {
+          "test": "PCl5",
+          "positive_for": [
+            "alcohol",
+            "carboxylic_acid"
+          ],
+          "observation": "misty fumes of HCl",
+          "teacher_strategy": "PCl5 的关键 observation 是 misty fumes of HCl。"
+        },
+        {
+          "test": "Na2CO3 / sodium carbonate",
+          "positive_for": [
+            "carboxylic_acid"
+          ],
+          "observation": "bubbling of CO2; limewater turns cloudy",
+          "teacher_strategy": "能和 carbonate 放 CO2 的是 carboxylic acid。"
+        },
+        {
+          "test": "2,4-DNPH",
+          "positive_for": [
+            "aldehyde",
+            "ketone"
+          ],
+          "observation": "orange precipitate",
+          "teacher_strategy": "2,4-DNPH 只说明有 carbonyl C=O，不能区分 aldehyde/ketone。"
+        },
+        {
+          "test": "Fehling's solution",
+          "positive_for": [
+            "aldehyde"
+          ],
+          "observation": "blue solution to red precipitate",
+          "teacher_strategy": "Fehling's/Tollens 是 aldehyde confirmation；ketone 通常 no reaction。"
+        },
+        {
+          "test": "Tollens' reagent",
+          "positive_for": [
+            "aldehyde"
+          ],
+          "observation": "silver mirror formed",
+          "teacher_strategy": "Tollens silver mirror 是 aldehyde 的强识别点。"
+        },
+        {
+          "test": "iodoform",
+          "positive_for": [
+            "methyl ketone / CH3CO-",
+            "ethanal / CH3CHO",
+            "ethanol or secondary alcohol oxidisable to methyl ketone"
+          ],
+          "observation": "yellow precipitate of CHI3",
+          "teacher_strategy": "看到 yellow ppt of CHI3 就想到 methyl ketone pattern。"
+        },
+        {
+          "test": "warm AgNO3(aq/ethanol)",
+          "positive_for": [
+            "halogenoalkane R-X"
+          ],
+          "observation": "AgCl white, AgBr cream, AgI yellow precipitate",
+          "teacher_strategy": "silver halide colour 是硬背得分点：Cl white, Br cream, I yellow。"
+        }
+      ]
+    },
+    "group17_halogen_trends": {
+      "description": "Group 17 trend and halide ion strategy layer.",
+      "rules": [
+        {
+          "rule_id": "G17_PHYSICAL_TRENDS",
+          "trend": "Down F2 -> Cl2 -> Br2 -> I2: colour becomes darker; density increases; melting/boiling point increases.",
+          "reason": "More electrons down the group -> stronger instantaneous dipole-induced dipole forces -> more energy needed to separate molecules.",
+          "teacher_strategy": "颜色、density、m.p./b.p. 都是 down the group 变大/变深；原因统一回到 more electrons and stronger i-d i-d forces。"
+        },
+        {
+          "rule_id": "G17_REACTIVITY_OXIDISING_POWER",
+          "trend": "Reactivity/oxidising power decreases down the group.",
+          "reason": "Going down the group, atomic radius increases and attraction for an incoming electron decreases, so gaining electron becomes harder.",
+          "teacher_strategy": "halogen 是 oxidising agent because it gains e-. 越往下越不容易 gain e-，所以 oxidising power weaker。"
+        },
+        {
+          "rule_id": "G17_HALIDE_REDUCING_POWER",
+          "trend": "Reducing power of halide ions increases down the group: I- > Br- > Cl-.",
+          "reason": "Larger halide ions lose electrons more easily.",
+          "teacher_strategy": "问 halogen oxidising power 和问 halide reducing power 是反方向。看到 I- 基本就想到 strong reducing agent。"
+        }
+      ]
+    }
+  }
+}
