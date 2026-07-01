@@ -931,3 +931,124 @@ select {
 .collapsed-section details[open] summary {
   margin-bottom: 16px;
 }
+
+.mark-atoms-box {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.mark-atom-item {
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: #fff8dc;
+  border: 1px solid #eadfbf;
+}
+
+.mark-atom-item strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #172033;
+}
+
+.mark-atom-item p {
+  margin: 0;
+  color: #344054;
+  line-height: 1.65;
+}
+
+.structured-main-switcher {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.structured-main-button {
+  border: 1px solid #eadfbf;
+  background: #fffdf7;
+  border-radius: 16px;
+  padding: 14px;
+  text-align: left;
+  color: #172033;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.structured-main-button span {
+  display: block;
+  margin-top: 5px;
+  color: #667085;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.structured-main-button.active {
+  background: #2f6657;
+  color: white;
+  border-color: #2f6657;
+}
+
+.structured-main-button.active span {
+  color: #fff7c2;
+}
+
+.structured-subpart-list {
+  display: grid;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.structured-subpart-card {
+  border: 1px solid #eadfbf;
+  border-radius: 18px;
+  background: #fffdf7;
+  padding: 20px;
+}
+
+.structured-subpart-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.structured-subpart-header h3 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.subpart-mark-badge {
+  background: #172033;
+  color: white;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.mark-atoms-box {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.mark-atom-item {
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: #fff3bf;
+  border: 1px solid #eadfbf;
+}
+
+.mark-atom-item strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #172033;
+}
+
+.mark-atom-item p {
+  margin: 0;
+  color: #344054;
+  line-height: 1.65;
+}

@@ -13,6 +13,13 @@ function cleanDisplayText(value) {
     .trim();
 }
 
+function isStructuredPaperValue(value) {
+  return String(value || "").startsWith("structured::");
+}
+
+function getStructuredPaperId(value) {
+  return String(value || "").replace("structured::", "");
+}
 
 function getQuestionNumberFromReport(report) {
   if (report.question_number) {
@@ -197,14 +204,17 @@ function renderReport(data) {
     report.question_id?.split("_Q")[0] ||
     "";
 
-  // 顶部标题和答案卡保留
+  const questionType = report.question_type || "mcq";
+  const isStructured = questionType === "structured";
+
   questionTitleEl.textContent = questionNumber
     ? `${cleanTitlePaper} · Q${questionNumber}`
     : (report.question_id || "Question");
 
-  officialAnswerEl.textContent = report.official_answer || "-";
+  officialAnswerEl.textContent = isStructured
+    ? `${report.marks || "-"} marks`
+    : (report.official_answer || "-");
 
-  // 你的 HTML 里报告主体容器叫 .grid，不是 .main-grid
   const reportGrid = document.querySelector(".grid");
   reportGrid.innerHTML = "";
 
@@ -223,6 +233,10 @@ function renderReport(data) {
     .map((point) => `<span class="tag">${cleanDisplayText(point)}</span>`)
     .join("");
 
+  const retrievalTagsHtml = (report.retrieval_tags || [])
+    .map((point) => `<span class="tag">${cleanDisplayText(point)}</span>`)
+    .join("");
+
   const learningMapHtml = (report.learning_map || [])
     .map((item, index, arr) => `
       <span class="path-node">${cleanDisplayText(item)}</span>
@@ -231,6 +245,15 @@ function renderReport(data) {
     .join("");
 
   const teacherStrategy = report.teacher_strategy || {};
+
+  const markAtomsHtml = (report.mark_atoms || [])
+    .map((item, index) => `
+      <div class="mark-atom-item">
+        <strong>Mark ${index + 1}</strong>
+        <p>${cleanDisplayText(item)}</p>
+      </div>
+    `)
+    .join("");
 
   const strategyRulesHtml = (report.strategy_rule_hits || [])
     .slice(0, 4)
@@ -299,7 +322,7 @@ function renderReport(data) {
   reportGrid.innerHTML = `
     <section class="card wide industrial-section">
       <p class="eyebrow">Input Layer</p>
-      <h3>题目理解</h3>
+      <h3>${isStructured ? "大题理解" : "题目理解"}</h3>
 
       <div class="mini-grid">
         <div>
@@ -307,12 +330,18 @@ function renderReport(data) {
           <p>${cleanTitlePaper} · Q${questionNumber || "-"}</p>
         </div>
         <div>
-          <strong>官方答案</strong>
-          <p class="answer-inline">${report.official_answer || "-"}</p>
+          <strong>${isStructured ? "题型 / 分值" : "官方答案"}</strong>
+          <p class="answer-inline">
+            ${
+              isStructured
+                ? `Structured · ${report.marks || "-"} marks`
+                : (report.official_answer || "-")
+            }
+          </p>
         </div>
       </div>
 
-      <h4>Question Text</h4>
+      <h4>${isStructured ? "Subpart Task" : "Question Text"}</h4>
       <p>${cleanDisplayText(questionText)}</p>
 
       ${
@@ -321,11 +350,20 @@ function renderReport(data) {
           : ""
       }
 
-      <h4>Options</h4>
-      <div>${optionsHtml || "暂无结构化选项"}</div>
+      ${
+        isStructured
+          ? `
+            <h4>Retrieval Tags</h4>
+            <div>${retrievalTagsHtml || knowledgeHtml || "暂无检索标签"}</div>
+          `
+          : `
+            <h4>Options</h4>
+            <div>${optionsHtml || "暂无结构化选项"}</div>
 
-      <h4>Knowledge Points</h4>
-      <div>${knowledgeHtml || "暂无考点标签"}</div>
+            <h4>Knowledge Points</h4>
+            <div>${knowledgeHtml || "暂无考点标签"}</div>
+          `
+      }
 
       ${
         learningMapHtml
@@ -339,27 +377,38 @@ function renderReport(data) {
 
     <section class="card wide industrial-section">
       <p class="eyebrow">Core Explanation Layer</p>
-      <h3>标准解析</h3>
+      <h3>${isStructured ? "官方得分点" : "标准解析"}</h3>
 
       <div class="core-answer-box">
-        <span>Official Answer</span>
-        <strong>${report.official_answer || "-"}</strong>
+        <span>${isStructured ? "Marks" : "Official Answer"}</span>
+        <strong>${isStructured ? (report.marks || "-") : (report.official_answer || "-")}</strong>
       </div>
 
       <h4>这题到底在问什么</h4>
       <p>${cleanDisplayText(report.question_goal) || "暂未标注"}</p>
 
-      <h4>老师讲解</h4>
-      <p>${cleanDisplayText(report.teacher_explanation) || "暂无 teacher explanation"}</p>
+      ${
+        isStructured
+          ? `
+            <h4>Mark Atoms / 官方得分点</h4>
+            <div class="mark-atoms-box">
+              ${markAtomsHtml || "<p>暂无 mark atoms。</p>"}
+            </div>
+          `
+          : `
+            <h4>老师讲解</h4>
+            <p>${cleanDisplayText(report.teacher_explanation) || "暂无 teacher explanation"}</p>
+          `
+      }
 
       <div class="mini-grid">
         <div>
           <h4>决定性点</h4>
-          <p>${cleanDisplayText(report.decisive_point) || "暂未标注"}</p>
+          <p>${cleanDisplayText(report.decisive_point) || cleanDisplayText(teacherStrategy.exam_shortcut) || "暂未标注"}</p>
         </div>
         <div>
           <h4>常见陷阱</h4>
-          <p>${cleanDisplayText(report.common_traps) || "暂未标注"}</p>
+          <p>${cleanDisplayText(report.common_traps) || cleanDisplayText(teacherStrategy.student_trap) || "暂未标注"}</p>
         </div>
       </div>
 
@@ -369,7 +418,7 @@ function renderReport(data) {
 
     <section class="card wide industrial-section">
       <p class="eyebrow">Exam Intelligence Layer</p>
-      <h3>考试策略</h3>
+      <h3>${isStructured ? "大题得分策略" : "考试策略"}</h3>
 
       <div class="strategy-item">
         <strong>Exam Shortcut</strong>
@@ -387,8 +436,8 @@ function renderReport(data) {
       </div>
 
       <div class="strategy-item">
-        <strong>Score Strategy</strong>
-        <p>${cleanDisplayText(teacherStrategy.score_strategy || report.score_strategy) || "暂未标注"}</p>
+        <strong>${isStructured ? "Score Path" : "Score Strategy"}</strong>
+        <p>${cleanDisplayText(teacherStrategy.score_strategy || report.score_path || report.score_strategy) || "暂未标注"}</p>
       </div>
 
       <div class="strategy-item">
@@ -429,6 +478,165 @@ function renderReport(data) {
   });
 }
 
+async function loadStructuredPaper(paperId, mainQuestion = "Q1") {
+  const response = await fetch(`${API_BASE}/structured-paper/${paperId}`);
+  const paper = await response.json();
+
+  renderStructuredPaper(paper, mainQuestion);
+}
+
+
+function renderStructuredPaper(paper, activeMainQuestion = "Q1") {
+  const normalizedMain = String(activeMainQuestion || "Q1").toUpperCase().replace(/\s+/g, "");
+
+  const selectedMain =
+    (paper.main_questions || []).find((q) => q.main_question.toUpperCase() === normalizedMain) ||
+    (paper.main_questions || [])[0];
+
+  renderAgentSteps([
+    "Structured Paper 2 loaded from structured bank",
+    "Main question selected",
+    "Subparts grouped under the same big question",
+    "Mark atoms retrieved from mark scheme",
+    "Teacher strategy and student traps displayed per subpart",
+    "Score path generated for structured-question answering"
+  ]);
+
+  questionTitleEl.textContent = `${paper.paper_label} · ${selectedMain?.main_question || "Q1"}`;
+  officialAnswerEl.textContent = `${selectedMain?.total_marks || "-"} marks`;
+
+  const reportGrid = document.querySelector(".grid");
+  reportGrid.innerHTML = "";
+
+  const mainButtonsHtml = (paper.main_questions || [])
+    .map((q) => `
+      <button
+        class="structured-main-button ${q.main_question === selectedMain.main_question ? "active" : ""}"
+        data-main-question="${q.main_question}"
+      >
+        ${q.main_question}
+        <span>${q.subpart_count} subparts · ${q.total_marks} marks</span>
+      </button>
+    `)
+    .join("");
+
+  const subpartsHtml = (selectedMain.subparts || [])
+    .map((sp) => {
+      const tagsHtml = (sp.retrieval_tags || [])
+        .map((tag) => `<span class="tag">${cleanDisplayText(tag)}</span>`)
+        .join("");
+
+      const markAtomsHtml = (sp.mark_atoms || [])
+        .map((atom, index) => `
+          <div class="mark-atom-item">
+            <strong>Mark ${index + 1}</strong>
+            <p>${cleanDisplayText(atom)}</p>
+          </div>
+        `)
+        .join("");
+
+      const strategy = sp.teacher_strategy || {};
+
+      return `
+        <article class="structured-subpart-card">
+          <div class="structured-subpart-header">
+            <div>
+              <p class="eyebrow">Subpart</p>
+              <h3>${cleanDisplayText(sp.label)}</h3>
+            </div>
+            <div class="subpart-mark-badge">${sp.marks || "-"} marks</div>
+          </div>
+
+          <h4>题目任务 / Task</h4>
+          <p>${cleanDisplayText(sp.task) || "暂未标注完整题干。"}</p>
+
+          ${
+            tagsHtml
+              ? `
+                <h4>Retrieval Tags</h4>
+                <div>${tagsHtml}</div>
+              `
+              : ""
+          }
+
+          <h4>Official Mark Atoms / 官方得分点</h4>
+          <div class="mark-atoms-box">
+            ${markAtomsHtml || "<p>暂无 mark atoms。</p>"}
+          </div>
+
+          <div class="mini-grid">
+            <div>
+              <h4>决定性点</h4>
+              <p>${cleanDisplayText(sp.decisive_point || strategy.exam_shortcut) || "暂未标注"}</p>
+            </div>
+            <div>
+              <h4>常见陷阱</h4>
+              <p>${cleanDisplayText(sp.common_traps || strategy.student_trap) || "暂未标注"}</p>
+            </div>
+          </div>
+
+          <h4>Score Path / 得分路径</h4>
+          <p>${cleanDisplayText(sp.score_path || strategy.score_strategy) || "暂未标注"}</p>
+
+          <details class="similar-details">
+            <summary>展开 teacher strategy</summary>
+            <div class="similar-body">
+              <p><strong>Exam Shortcut：</strong>${cleanDisplayText(strategy.exam_shortcut) || "暂未标注"}</p>
+              <p><strong>Marking Logic：</strong>${cleanDisplayText(strategy.mark_scheme_preference) || "暂未标注"}</p>
+              <p><strong>Student Trap：</strong>${cleanDisplayText(strategy.student_trap) || "暂未标注"}</p>
+              <p><strong>Confidence Builder：</strong>${cleanDisplayText(strategy.confidence_builder) || "暂未标注"}</p>
+            </div>
+          </details>
+        </article>
+      `;
+    })
+    .join("");
+
+  reportGrid.innerHTML = `
+    <section class="card wide industrial-section">
+      <p class="eyebrow">Structured Paper 2</p>
+      <h3>${paper.paper_label}</h3>
+
+      <div class="mini-grid">
+        <div>
+          <strong>Paper Type</strong>
+          <p>Structured Questions</p>
+        </div>
+        <div>
+          <strong>Current Big Question</strong>
+          <p class="answer-inline">${selectedMain.main_question} · ${selectedMain.total_marks} marks</p>
+        </div>
+      </div>
+
+      <h4>选择大题</h4>
+      <div class="structured-main-switcher">
+        ${mainButtonsHtml}
+      </div>
+    </section>
+
+    <section class="card wide industrial-section">
+      <p class="eyebrow">Grouped Subpart Analysis</p>
+      <h3>${selectedMain.main_question} 逐小问得分分析</h3>
+      <p>
+        Paper 2 大题不按 A/B/C/D 选择题逻辑展示，而是按一个大题下的多个 subparts，
+        逐个拆出 task、mark atoms、student trap 和 score path。
+      </p>
+
+      <div class="structured-subpart-list">
+        ${subpartsHtml}
+      </div>
+    </section>
+  `;
+
+  document.querySelectorAll("[data-main-question]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const mainQuestion = button.getAttribute("data-main-question");
+      questionInput.value = mainQuestion;
+      renderStructuredPaper(paper, mainQuestion);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+}
 
 async function runDemoPipeline() {
   const query = ocrQueryInput.value.trim();
@@ -648,17 +856,33 @@ async function runOcrFromImage(file) {
 
 
 loadButton.addEventListener("click", () => {
+  const selectedPaperValue = paperSelect.value;
+
+  if (isStructuredPaperValue(selectedPaperValue)) {
+    const paperId = getStructuredPaperId(selectedPaperValue);
+    loadStructuredPaper(paperId, questionInput.value || "Q1");
+    return;
+  }
+
   loadQuestion(questionInput.value);
 });
 
 
 paperSelect.addEventListener("change", () => {
-  currentPaperId = paperSelect.value;
+  const selectedPaperValue = paperSelect.value;
 
   if (navPaperSelect) {
-    navPaperSelect.value = currentPaperId;
+    navPaperSelect.value = selectedPaperValue;
   }
 
+  if (isStructuredPaperValue(selectedPaperValue)) {
+    currentPaperId = selectedPaperValue;
+    questionInput.value = "Q1";
+    loadStructuredPaper(getStructuredPaperId(selectedPaperValue), "Q1");
+    return;
+  }
+
+  currentPaperId = selectedPaperValue;
   questionInput.value = "q1";
   loadQuestion("q1");
 });
@@ -667,6 +891,15 @@ paperSelect.addEventListener("change", () => {
 document.querySelectorAll("[data-question]").forEach((button) => {
   button.addEventListener("click", () => {
     const questionId = button.getAttribute("data-question");
+    const selectedPaperValue = paperSelect.value;
+
+    if (isStructuredPaperValue(selectedPaperValue)) {
+      const mainQuestion = questionId.toUpperCase();
+      questionInput.value = mainQuestion;
+      loadStructuredPaper(getStructuredPaperId(selectedPaperValue), mainQuestion);
+      return;
+    }
+
     questionInput.value = questionId;
     loadQuestion(questionId);
   });
@@ -675,29 +908,41 @@ document.querySelectorAll("[data-question]").forEach((button) => {
 
 if (navPaperSelect) {
   navPaperSelect.addEventListener("change", () => {
-    currentPaperId = navPaperSelect.value;
-    paperSelect.value = currentPaperId;
+    const selectedPaperValue = navPaperSelect.value;
 
+    paperSelect.value = selectedPaperValue;
+
+    if (isStructuredPaperValue(selectedPaperValue)) {
+      currentPaperId = selectedPaperValue;
+      questionInput.value = "Q1";
+      loadStructuredPaper(getStructuredPaperId(selectedPaperValue), "Q1");
+      return;
+    }
+
+    currentPaperId = selectedPaperValue;
     questionInput.value = "q1";
     loadQuestion("q1");
-
-    const reportSection = document.querySelector(".main-grid");
-    if (reportSection) {
-      reportSection.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
   });
 }
 
 
 if (openSelectedPaperButton) {
   openSelectedPaperButton.addEventListener("click", () => {
-    currentPaperId = navPaperSelect.value;
-    paperSelect.value = currentPaperId;
+    const selectedPaperValue = navPaperSelect.value;
 
-    questionInput.value = "q1";
-    loadQuestion("q1");
+    paperSelect.value = selectedPaperValue;
 
-    const reportSection = document.querySelector(".main-grid");
+    if (isStructuredPaperValue(selectedPaperValue)) {
+      currentPaperId = selectedPaperValue;
+      questionInput.value = "Q1";
+      loadStructuredPaper(getStructuredPaperId(selectedPaperValue), "Q1");
+    } else {
+      currentPaperId = selectedPaperValue;
+      questionInput.value = "q1";
+      loadQuestion("q1");
+    }
+
+    const reportSection = document.querySelector(".layout");
     if (reportSection) {
       reportSection.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -726,7 +971,34 @@ imageUpload.addEventListener("change", async () => {
 });
 
 
-loadPapers().then(() => {
+async function appendStructuredPaperOptions() {
+  try {
+    const response = await fetch(`${API_BASE}/structured-papers`);
+    const data = await response.json();
+
+    (data.papers || []).forEach((paper) => {
+      const value = `structured::${paper.paper_id}`;
+      const label = `${paper.paper_label} | ${paper.main_question_count} main questions`;
+
+      const option1 = document.createElement("option");
+      option1.value = value;
+      option1.textContent = label;
+      paperSelect.appendChild(option1);
+
+      if (navPaperSelect) {
+        const option2 = document.createElement("option");
+        option2.value = value;
+        option2.textContent = label;
+        navPaperSelect.appendChild(option2);
+      }
+    });
+  } catch (error) {
+    console.warn("Structured paper options not loaded:", error);
+  }
+}
+
+loadPapers().then(async () => {
+  await appendStructuredPaperOptions();
   loadQuestion("q2");
 });
 

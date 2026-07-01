@@ -649,6 +649,16 @@ def build_report(question: Dict[str, Any]) -> Dict[str, Any]:
         "teacher_strategy": build_teacher_strategy(question),
         "strategy_rule_hits": find_strategy_rule_hits(question),
         "examiner_intent": question.get("examiner_intent"),
+        "paper_id": question.get("paper_id"),
+        "paper_label": question.get("paper_label"),
+        "question_type": question.get("question_type", "mcq"),
+        "question_number": question.get("question_number"),
+        "marks": question.get("marks"),
+        "mark_atoms": question.get("mark_atoms", []),
+        "command_word": question.get("command_word"),
+        "retrieval_tags": question.get("retrieval_tags", []),
+        "score_path": question.get("score_path"),
+        "subpart_label": question.get("subpart_label"),
 
         "learning_map": infer_learning_map(question),
         "exam_pattern": infer_exam_pattern(question),
@@ -761,3 +771,50 @@ def search_questions(q: str = "", limit: int = 8) -> Dict[str, Any]:
         "count": len(results),
         "results": results
     }
+
+
+# ==============================
+# Structured Paper 2 endpoints
+# ==============================
+
+STRUCTURED_BANK_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "data"
+    / "processed"
+    / "structured_question_bank.json"
+)
+
+
+def load_structured_bank():
+    if not STRUCTURED_BANK_PATH.exists():
+        raise HTTPException(status_code=404, detail="structured_question_bank.json not found")
+
+    with open(STRUCTURED_BANK_PATH, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+@app.get("/structured-papers")
+def get_structured_papers():
+    paper = load_structured_bank()
+
+    return {
+        "papers": [
+            {
+                "paper_id": paper.get("paper_id"),
+                "paper_label": paper.get("paper_label"),
+                "question_type": "structured_paper",
+                "main_question_count": len(paper.get("main_questions", [])),
+                "record_count": paper.get("record_count", 0),
+            }
+        ]
+    }
+
+
+@app.get("/structured-paper/{paper_id}")
+def get_structured_paper(paper_id: str):
+    paper = load_structured_bank()
+
+    if paper.get("paper_id") != paper_id:
+        raise HTTPException(status_code=404, detail=f"Structured paper not found: {paper_id}")
+
+    return paper

@@ -1,0 +1,1219 @@
+{
+  "paper_id": "9701_22_FM24",
+  "paper_label": "9701/22 F/M/24",
+  "question_type": "structured_paper",
+  "record_count": 37,
+  "main_questions": [
+    {
+      "main_question": "Q1",
+      "subpart_count": 10,
+      "total_marks": 16,
+      "subparts": [
+        {
+          "question_id": "9701_22_FM24_Q01a",
+          "label": "Q1(a)",
+          "marks": 1,
+          "command_word": "",
+          "task": "Draw labelled metallic bonding in Bi.",
+          "question_goal": "Draw labelled metallic bonding in Bi.",
+          "mark_atoms": [
+            "positive ions/cations in regular lattice",
+            "delocalised electrons labelled around them"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "1 mark diagram题不是画得多漂亮，而是 label 必须命中 regular positive ions AND delocalised electrons。",
+            "student_trap": "只画 circles/charges 没有 label；或把 electrons 画成固定在两个 atoms 之间，变成 covalent bonding。",
+            "score_strategy": "先画规则排列的 Bi positive ions；再在空隙画多个 e-；最后写 delocalised electrons/sea of electrons。",
+            "confidence_builder": "这种 diagram 题是 checklist，不是艺术题。label 两个关键词就稳。"
+          },
+          "retrieval_tags": [
+            "metallic_bonding",
+            "diagram",
+            "delocalised_electrons"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q01b_i",
+          "label": "Q1(b)(i)",
+          "marks": 1,
+          "command_word": "",
+          "task": "Construct equation for Bi reducing water to Bi2O3 and H2.",
+          "question_goal": "Construct equation for Bi reducing water to Bi2O3 and H2.",
+          "mark_atoms": [
+            "balanced formula equation"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "CAIE equation 题通常重在 formula + balance；state symbols 不要求时不用纠结。",
+            "student_trap": "忘记 H2 是 diatomic；或把 water 写成 H+ / OH- 导致复杂化。",
+            "score_strategy": "先写 Bi + H2O -> Bi2O3 + H2；配 Bi=2，O=3，所以 H2O=3，最后 H2=3。",
+            "confidence_builder": "1 mark equation 题先搭骨架再配平，不要一开始纠结 redox half-equation。"
+          },
+          "retrieval_tags": [
+            "equation",
+            "hydrogen_test",
+            "redox"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q01b_ii",
+          "label": "Q1(b)(ii)",
+          "marks": 2,
+          "command_word": "",
+          "task": "Deduce structure/bonding of Bi2O3 from high mp and molten conductivity.",
+          "question_goal": "Deduce structure/bonding of Bi2O3 from high mp and molten conductivity.",
+          "mark_atoms": [
+            "giant + high melting point",
+            "ionic + conducts electricity only when molten"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "大题必须 answer + evidence 成对出现：giant 对应 high mp；ionic 对应 molten conductivity。",
+            "student_trap": "只写 ionic 不解释；或写 metallic，因为看到 conducts electricity，但题目说 molten compound conducts, 不是 solid metal。",
+            "score_strategy": "写两句：Bi2O3 has giant structure because high m.p.; it is ionic because ions are mobile when molten and conduct electricity。",
+            "confidence_builder": "这类题不要背物质本身，按 property -> bonding 的证据链写就行。"
+          },
+          "retrieval_tags": [
+            "bonding_structure",
+            "high_melting_point",
+            "molten_conductivity"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q01c_i",
+          "label": "Q1(c)(i)",
+          "marks": 1,
+          "command_word": "",
+          "task": "Deduce oxidation numbers of Bi in Bi2O3 and NaBiO3.",
+          "question_goal": "Deduce oxidation numbers of Bi in Bi2O3 and NaBiO3.",
+          "mark_atoms": [
+            "both oxidation numbers correct"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "这题 1 mark all-or-nothing，两个 oxidation numbers 要同时对。",
+            "student_trap": "把 NaBiO3 当成 BiO3- 忘记 Na+；或者把 O 写成 -1。",
+            "score_strategy": "Bi2O3: 2x + 3(-2)=0 -> x=+3；NaBiO3: +1 + x + 3(-2)=0 -> x=+5。",
+            "confidence_builder": "氧化数题就是代数题，固定常见价态后不要被 unfamiliar element 吓到。"
+          },
+          "retrieval_tags": [
+            "oxidation_number",
+            "periodic_table"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q01c_ii",
+          "label": "Q1(c)(ii)",
+          "marks": 1,
+          "command_word": "",
+          "task": "Identify reducing agent in NaBiO3 formation equation.",
+          "question_goal": "Identify reducing agent in NaBiO3 formation equation.",
+          "mark_atoms": [
+            "Bi2O3 identified"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "CAIE preference: reducing agent is the species oxidised, not the species that gets reduced。",
+            "student_trap": "学生常把 O2 选成 reducing agent，因为看到 O2 参与反应；但 O2 是 oxidising direction。",
+            "score_strategy": "先比较 Bi oxidation number：+3 -> +5 = oxidation；被 oxidised 的 Bi2O3 causes reduction of another species，所以 Bi2O3 is reducing agent。",
+            "confidence_builder": "redox agent 判断只看 electron direction：loses e-/oxidised = reducing agent。"
+          },
+          "retrieval_tags": [
+            "reducing_agent",
+            "oxidation_number_change"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q01d_i",
+          "label": "Q1(d)(i)",
+          "marks": 1,
+          "command_word": "",
+          "task": "Explain oxidising agent.",
+          "question_goal": "Explain oxidising agent.",
+          "mark_atoms": [
+            "correct electron-transfer definition"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "Mark scheme 偏好 electron definition：gains electrons / causes another species to lose electrons。",
+            "student_trap": "写成 “it is oxidised” 容易反；或只写 “adds oxygen” 太窄。",
+            "score_strategy": "模板：An oxidising agent gains electrons and causes another species to lose electrons / be oxidised。",
+            "confidence_builder": "定义题是固定句，背 electron version 最稳，适配所有 redox context。"
+          },
+          "retrieval_tags": [
+            "definition",
+            "oxidising_agent"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q01d_ii",
+          "label": "Q1(d)(ii)",
+          "marks": 1,
+          "command_word": "",
+          "task": "State condition for forming diol X from methylbut-2-ene with KMnO4.",
+          "question_goal": "State condition for forming diol X from methylbut-2-ene with KMnO4.",
+          "mark_atoms": [
+            "cold and dilute"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "CAIE 用条件区分两个完全不同 product：cold dilute gives diol；hot concentrated acidified gives cleavage。",
+            "student_trap": "把所有 KMnO4 都写成 acidified/hot；或写 reflux 导致走 oxidation cleavage。",
+            "score_strategy": "先看 product X 是 diol；因此写 cold, dilute KMnO4。若题目问 cleavage 才写 hot/concentrated/acidified。",
+            "confidence_builder": "KMnO4 题先看 product：diol = cold dilute；cleavage = hot concentrated acidified。"
+          },
+          "retrieval_tags": [
+            "alkene_oxidation",
+            "KMnO4",
+            "diol"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q01d_iii",
+          "label": "Q1(d)(iii)",
+          "marks": 4,
+          "command_word": "",
+          "task": "Complete observations for Y propanone and Z ethanal.",
+          "question_goal": "Complete observations for Y propanone and Z ethanal.",
+          "mark_atoms": [
+            "Na2CO3 with Z no reaction",
+            "alkaline I2 yellow ppt for Y and Z",
+            "2,4-DNPH coloured ppt for Y and Z",
+            "Tollens: Y no reaction, Z silver mirror"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "大题表格题按 observation 给分，不是写 reagent purpose。必须写 ppt/colour/mirror 这种可观察现象。",
+            "student_trap": "2,4-DNPH 不是所有 C=O 都精确区分，只说明 aldehyde/ketone；Tollens 才区分 aldehyde vs ketone。Na2CO3 只测 carboxylic acid。",
+            "score_strategy": "先判官能团：Y=ketone/methyl ketone，Z=aldehyde/ethanal；再逐个 test：carbonate no acid no reaction；iodoform yellow ppt；2,4-DNPH orange/yellow/red ppt；Tollens only aldehyde silver mirror。",
+            "confidence_builder": "这类表格题不要临场推，按“试剂-官能团-现象”三列表背；写 observation 词就得分。"
+          },
+          "retrieval_tags": [
+            "functional_group_tests",
+            "iodoform",
+            "DNPH",
+            "Tollens",
+            "methyl_ketone",
+            "aldehyde"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q01d_iv",
+          "label": "Q1(d)(iv)",
+          "marks": 1,
+          "command_word": "",
+          "task": "Construct equation for Z with NaBH4 using [H].",
+          "question_goal": "Construct equation for Z with NaBH4 using [H].",
+          "mark_atoms": [
+            "correct aldehyde to primary alcohol equation"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "CAIE 要 equation，不是条件描述；[H] 题必须 balance hydrogen count。",
+            "student_trap": "写成 carboxylic acid 或只写 product；忘记 2[H]。",
+            "score_strategy": "Z is CH3CHO；NaBH4 reduces C=O to CH3CH2OH；equation: CH3CHO + 2[H] -> CH3CH2OH。",
+            "confidence_builder": "NaBH4 在 AS 中就是 aldehyde/ketone -> alcohol 的按钮。"
+          },
+          "retrieval_tags": [
+            "NaBH4",
+            "aldehyde_reduction",
+            "organic_equation"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q01e",
+          "label": "Q1(e)",
+          "marks": 3,
+          "command_word": "",
+          "task": "Calculate concentration of Mn2+ in saturated solution from titration with NaBiO3.",
+          "question_goal": "Calculate concentration of Mn2+ in saturated solution from titration with NaBiO3.",
+          "mark_atoms": [
+            "n(NaBiO3)=21.50/1000*0.100 = 2.15e-3 mol",
+            "use 2:5 ratio and 25.00 cm3 aliquot to find amount in diluted solution",
+            "scale back to original 100.0 cm3 saturated sample and concentration =0.344 mol dm-3"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "Mark scheme 是三步给分：titrant moles；stoichiometric + aliquot scaling；back-dilution concentration。",
+            "student_trap": "最大陷阱是忘记 25.00 cm3 只是 1/40 of 1.00 dm3；或忘记最后 100.0 cm3 -> 1.00 dm3 是十倍 dilution。",
+            "score_strategy": "1) n(BiO3-) = cV；2) n(Mn2+) in 25 cm3 = n(BiO3-)*2/5；3) multiply by 40 for 1 dm3 diluted；4) this came from 100 cm3 saturated, so concentration = amount /0.100 dm3。",
+            "confidence_builder": "计算大题不是难在数学，而是样品路径。把 volumetric flask 和 aliquot 用箭头画出来，分基本不会丢。"
+          },
+          "retrieval_tags": [
+            "titration",
+            "dilution",
+            "aliquot",
+            "stoichiometric_ratio"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        }
+      ]
+    },
+    {
+      "main_question": "Q2",
+      "subpart_count": 10,
+      "total_marks": 18,
+      "subparts": [
+        {
+          "question_id": "9701_22_FM24_Q02a",
+          "label": "Q2(a)",
+          "marks": 3,
+          "command_word": "",
+          "task": "Complete table for Na/Mg/Si chlorides.",
+          "question_goal": "Complete table for Na/Mg/Si chlorides.",
+          "mark_atoms": [
+            "NaCl/MgCl2/SiCl4 formulae",
+            "MgCl2 giant ionic and SiCl4 simple covalent",
+            "NaCl pH 7 and SiCl4 pH 1-4"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "表格题按 blanks 成组给分；formula/structure/bonding/pH 都要和元素位置匹配。",
+            "student_trap": "学生最容易把 SiCl4 当 giant covalent 或把 pH 写成 7；但 SiCl4 hydrolyses to HCl，所以 acidic。",
+            "score_strategy": "先写 formula：NaCl, MgCl2, SiCl4；再按 metal/non-metal 判 Na/Mg ionic giant, Si simple covalent；最后 water pH：NaCl 7, MgCl2 ~6.2, SiCl4 1-4。",
+            "confidence_builder": "Period 3 chloride 题是数据库式记忆：formula -> bonding -> hydrolysis pH，一条链背下来。"
+          },
+          "retrieval_tags": [
+            "period3_chlorides",
+            "hydrolysis",
+            "pH",
+            "ionic_covalent"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q02b_i",
+          "label": "Q2(b)(i)",
+          "marks": 1,
+          "command_word": "",
+          "task": "Name redox reaction where same species is both oxidised and reduced.",
+          "question_goal": "Name redox reaction where same species is both oxidised and reduced.",
+          "mark_atoms": [
+            "term disproportionation"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "这是 definition-list 纯记忆题，拼写要足够清楚，不能写 vague redox。",
+            "student_trap": "写成 oxidation/reduction 或 displacement。",
+            "score_strategy": "固定句触发：same species both oxidised and reduced = disproportionation。",
+            "confidence_builder": "这种题没推理空间，背关键词就是拿分。"
+          },
+          "retrieval_tags": [
+            "definition",
+            "disproportionation"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q02b_ii",
+          "label": "Q2(b)(ii)",
+          "marks": 1,
+          "command_word": "",
+          "task": "Identify product G in cold NaOH reaction.",
+          "question_goal": "Identify product G in cold NaOH reaction.",
+          "mark_atoms": [
+            "NaClO or sodium chlorate(I)"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "CAIE 这里考 cold vs hot NaOH 的 product difference。",
+            "student_trap": "写成 NaClO3，这是 hot NaOH product；cold/hot混淆。",
+            "score_strategy": "Cold NaOH: Cl2 + 2NaOH -> NaCl + NaClO + H2O；所以 G = NaClO。",
+            "confidence_builder": "Cl2 + NaOH 必须先看 cold/hot，这一个词决定答案。"
+          },
+          "retrieval_tags": [
+            "chlorine_NaOH",
+            "cold",
+            "NaClO"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q02b_iii",
+          "label": "Q2(b)(iii)",
+          "marks": 1,
+          "command_word": "",
+          "task": "Write equation for Cl2 with hot NaOH.",
+          "question_goal": "Write equation for Cl2 with hot NaOH.",
+          "mark_atoms": [
+            "balanced equation"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "Equation mark usually accepts multiples, but formulae and balance must be correct。",
+            "student_trap": "写 cold equation；或把 chlorate(V) formula 写成 NaClO。",
+            "score_strategy": "背模板：3Cl2 + 6NaOH -> 5NaCl + NaClO3 + 3H2O。",
+            "confidence_builder": "这类反应不要现场配 redox，考试直接背 hot/cold 两条。"
+          },
+          "retrieval_tags": [
+            "chlorine_NaOH",
+            "hot",
+            "NaClO3",
+            "equation"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q02b_iv",
+          "label": "Q2(b)(iv)",
+          "marks": 2,
+          "command_word": "",
+          "task": "Observation for chloride solution with AgNO3 then dilute NH3.",
+          "question_goal": "Observation for chloride solution with AgNO3 then dilute NH3.",
+          "mark_atoms": [
+            "white ppt/solid",
+            "dissolves in NH3(aq)"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "Observation 题必须写颜色 + solubility change，不是写 AgCl equation only。",
+            "student_trap": "只写 “white” 没有 ppt；或把 dilute/conc NH3 的溶解规则混到 Br-/I-。",
+            "score_strategy": "NaCl(aq)+AgNO3 -> AgCl white ppt；then AgCl dissolves in dilute NH3。",
+            "confidence_builder": "Halide test按三色硬背：Cl white dissolves dilute NH3; Br cream dissolves conc NH3; I yellow insoluble。"
+          },
+          "retrieval_tags": [
+            "AgNO3",
+            "halide_test",
+            "AgCl",
+            "NH3"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q02c_i",
+          "label": "Q2(c)(i)",
+          "marks": 2,
+          "command_word": "",
+          "task": "Identify shapes of PCl5, PCl4+, PCl6-.",
+          "question_goal": "Identify shapes of PCl5, PCl4+, PCl6-.",
+          "mark_atoms": [
+            "PCl5 trigonal bipyramidal",
+            "PCl6- octahedral; PCl4+ already tetrahedral in table"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "CAIE shape题喜欢一个空一个 mark；必须用 standard shape names。",
+            "student_trap": "把 PCl5 写成 trigonal planar；或把 six-coordinate PCl6- 写成 tetrahedral。",
+            "score_strategy": "PCl5 has 5 bonding pairs -> trigonal bipyramidal；PCl4+ has 4 -> tetrahedral；PCl6- has 6 -> octahedral。",
+            "confidence_builder": "shape 题就是 number of electron-pair domains -> VSEPR shape。"
+          },
+          "retrieval_tags": [
+            "VSEPR",
+            "PCl5",
+            "tetrahedral",
+            "octahedral"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q02c_ii",
+          "label": "Q2(c)(ii)",
+          "marks": 2,
+          "command_word": "",
+          "task": "Identify J and reaction type to form H3PO4.",
+          "question_goal": "Identify J and reaction type to form H3PO4.",
+          "mark_atoms": [
+            "H2O/water",
+            "hydrolysis"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "大题要两个独立点：reagent J 和 reaction type；只写 equation 不一定拿全。",
+            "student_trap": "把 J 写成 HCl；或 type 写成 hydration/oxidation。",
+            "score_strategy": "PCl5 reacts with water: PCl5 + 4H2O -> H3PO4 + 5HCl；type = hydrolysis。",
+            "confidence_builder": "Period 3 chlorides with water几乎都围绕 hydrolysis + acidic HCl fumes/pH。"
+          },
+          "retrieval_tags": [
+            "PCl5",
+            "hydrolysis",
+            "Period3_chloride"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q02d_i",
+          "label": "Q2(d)(i)",
+          "marks": 4,
+          "command_word": "",
+          "task": "Complete mechanism for Cl2 addition to propene.",
+          "question_goal": "Complete mechanism for Cl2 addition to propene.",
+          "mark_atoms": [
+            "C=C to Clδ+ curly arrow",
+            "correct Cl2 dipole and Cl-Cl bond breaking arrow",
+            "correct carbocation intermediate",
+            "Cl- lone pair to C+ curly arrow"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "Mark scheme 是按图上四个原子级动作给分，不是写文字“electrophilic addition”给4分。",
+            "student_trap": "箭头从错误位置出发（从 atom 而不是 bond/lone pair）；漏 Cl2 dipole；漏 positive charge；把 Cl- 画成中性 Cl。",
+            "score_strategy": "1) Polarise Cl2: Clδ+ - Clδ-；2) arrow from C=C pi bond to Clδ+；3) arrow from Cl-Cl bond to Clδ-；4) draw carbocation；5) arrow from lone pair on Cl- to C+。",
+            "confidence_builder": "机制题是“电子从哪里来，到哪里去”。每个 curly arrow 的起点比终点更重要。"
+          },
+          "retrieval_tags": [
+            "electrophilic_addition",
+            "curly_arrows",
+            "alkene",
+            "mechanism"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q02d_ii",
+          "label": "Q2(d)(ii)",
+          "marks": 1,
+          "command_word": "",
+          "task": "Identify reagent/conditions for K to L.",
+          "question_goal": "Identify reagent/conditions for K to L.",
+          "mark_atoms": [
+            "NaOH in ethanol AND heat"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "CAIE 的决定性点是 solvent：NaOH in ethanol + heat。",
+            "student_trap": "写 NaOH(aq) 会变 alcohol；漏 heat 可能丢分。",
+            "score_strategy": "K 是 dichloropropane；to form chloroalkene L，需要 eliminate HCl，用 ethanolic NaOH and heat。",
+            "confidence_builder": "R-X + NaOH 必须先问 aq 还是 ethanol：aq=substitution；ethanol+heat=elimination。"
+          },
+          "retrieval_tags": [
+            "halogenoalkane",
+            "elimination",
+            "ethanolic_NaOH"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q02d_iii",
+          "label": "Q2(d)(iii)",
+          "marks": 1,
+          "command_word": "",
+          "task": "Draw repeat unit from monomer L.",
+          "question_goal": "Draw repeat unit from monomer L.",
+          "mark_atoms": [
+            "correct repeat unit with continuation bonds"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "得分点是 repeat unit 的 backbone 和 substituents 正确，外侧 continuation bonds 要画出。",
+            "student_trap": "把 Cl/CH3 位置丢掉；或把 entire monomer复制进去但不打开 double bond。",
+            "score_strategy": "找 L 的 C=C 两个 carbon；double bond变 single bond；把 Cl 和 CH3 保留在同一个 carbon 上；左右加 continuation bonds/brackets。",
+            "confidence_builder": "polymer repeat unit题不是背 polymer name，而是“打开双键，保留支链”。"
+          },
+          "retrieval_tags": [
+            "addition_polymer",
+            "repeat_unit",
+            "alkene"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        }
+      ]
+    },
+    {
+      "main_question": "Q3",
+      "subpart_count": 10,
+      "total_marks": 15,
+      "subparts": [
+        {
+          "question_id": "9701_22_FM24_Q03a",
+          "label": "Q3(a)",
+          "marks": 2,
+          "command_word": "",
+          "task": "Give two reasons for low reactivity of N2.",
+          "question_goal": "Give two reasons for low reactivity of N2.",
+          "mark_atoms": [
+            "strong triple bond/high bond enthalpy",
+            "non-polar molecule"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "这类“give two reasons”受 list rule 影响，前两个答案要干净、不矛盾。",
+            "student_trap": "只写 triple bond without strength；或写 noble gas-like stable（不够精准）。",
+            "score_strategy": "Answer 1: strong N≡N triple bond/high bond enthalpy. Answer 2: N2 is non-polar。",
+            "confidence_builder": "两分原因题不要写长段，两个独立短句最稳。"
+          },
+          "retrieval_tags": [
+            "nitrogen",
+            "triple_bond",
+            "non_polar",
+            "list_rule"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q03b_i",
+          "label": "Q3(b)(i)",
+          "marks": 1,
+          "command_word": "",
+          "task": "Write equation forming mixture of NO and NO2 from N2/O2.",
+          "question_goal": "Write equation forming mixture of NO and NO2 from N2/O2.",
+          "mark_atoms": [
+            "balanced equation forming NO and NO2"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "MS accepts e.g. equation；不要以为必须写 separate equations。",
+            "student_trap": "只生成 NO 或只生成 NO2；或忘记 N/O balance。",
+            "score_strategy": "设 products = NO + NO2；N=2 already balanced; O total=3, so reactant O2 = 1.5。",
+            "confidence_builder": "这类 equation 允许 fractions；不舒服就全乘2。"
+          },
+          "retrieval_tags": [
+            "NOx",
+            "equation",
+            "combustion_engine"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q03b_ii",
+          "label": "Q3(b)(ii)",
+          "marks": 1,
+          "command_word": "",
+          "task": "Products of NO2 + H2O.",
+          "question_goal": "Products of NO2 + H2O.",
+          "mark_atoms": [
+            "both formulae"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "1 mark 通常要求两个 products 都写对。",
+            "student_trap": "只写 nitric acid HNO3；漏 HNO2。",
+            "score_strategy": "NO2 disproportionates in water to nitrous acid and nitric acid: HNO2, HNO3。",
+            "confidence_builder": "环境化学小题多数是固定 product recall。"
+          },
+          "retrieval_tags": [
+            "NO2",
+            "acid_rain",
+            "HNO2",
+            "HNO3"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q03b_iii",
+          "label": "Q3(b)(iii)",
+          "marks": 1,
+          "command_word": "",
+          "task": "State consequence of PAN formation.",
+          "question_goal": "State consequence of PAN formation.",
+          "mark_atoms": [
+            "photochemical smog"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "Environmental consequence 题要写 outcome，不是只写 “pollution”。",
+            "student_trap": "写 acid rain（这里 reaction 2 更对应 acid formation）；PAN 经典对应 photochemical smog。",
+            "score_strategy": "PAN is a component of photochemical smog, so state photochemical smog。",
+            "confidence_builder": "PAN 出现就是 smog 信号。"
+          },
+          "retrieval_tags": [
+            "PAN",
+            "photochemical_smog",
+            "NOx"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q03c_i",
+          "label": "Q3(c)(i)",
+          "marks": 2,
+          "command_word": "",
+          "task": "Complete formation enthalpies for N2, H2, NH3.",
+          "question_goal": "Complete formation enthalpies for N2, H2, NH3.",
+          "mark_atoms": [
+            "0 for elements N2 and H2 in standard states",
+            "-46 for NH3 because equation forms 2 mol NH3 with ΔH=-92"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "formation enthalpy 是 per mole of compound，所以 -92 for 2NH3 必须变 -46。",
+            "student_trap": "把 NH3 写 -92；或给 N2/H2 非零。",
+            "score_strategy": "N2(g), H2(g) are elements in standard states, ΔHf=0. The reaction forms 2 mol NH3 with ΔH=-92, so per mole NH3 = -46 kJ mol-1。",
+            "confidence_builder": "formation enthalpy 一律抓住“1 mole product”。"
+          },
+          "retrieval_tags": [
+            "enthalpy_of_formation",
+            "Haber",
+            "standard_state"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q03c_ii",
+          "label": "Q3(c)(ii)",
+          "marks": 1,
+          "command_word": "",
+          "task": "Explain catalyst effect.",
+          "question_goal": "Explain catalyst effect.",
+          "mark_atoms": [
+            "different mechanism/lower Ea/increases rate"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "CAIE 不接受 catalyst changes equilibrium/yield for equilibrium position。",
+            "student_trap": "只写 “speeds up reaction” 可能不够 explain；写 changes ΔH/equilibrium 是错。",
+            "score_strategy": "A catalyst increases rate by providing an alternative route with lower activation energy。",
+            "confidence_builder": "catalyst 题只要不说 shift equilibrium，基本方向稳。"
+          },
+          "retrieval_tags": [
+            "catalyst",
+            "activation_energy",
+            "rate"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q03c_iii",
+          "label": "Q3(c)(iii)",
+          "marks": 2,
+          "command_word": "",
+          "task": "Effect of lower pressure on Haber rate.",
+          "question_goal": "Effect of lower pressure on Haber rate.",
+          "mark_atoms": [
+            "rate lowered",
+            "fewer successful collisions per unit time / lower collision frequency"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "Answer 必须 state effect + particle collision explanation。",
+            "student_trap": "写 equilibrium shifts left/right 但没有 rate；或只写 fewer particles without collision frequency。",
+            "score_strategy": "Lower pressure means gas particles are less concentrated; collisions are less frequent, so successful collisions per unit time decrease and rate lowers。",
+            "confidence_builder": "Haber题先看 command word：rate 用 collision theory；yield/position 才用 Le Chatelier。"
+          },
+          "retrieval_tags": [
+            "Haber",
+            "pressure",
+            "rate",
+            "collision_frequency"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q03d_i",
+          "label": "Q3(d)(i)",
+          "marks": 2,
+          "command_word": "",
+          "task": "Complete outer electron dot-cross for N2F2.",
+          "question_goal": "Complete outer electron dot-cross for N2F2.",
+          "mark_atoms": [
+            "correct bonding pairs",
+            "correct lone pairs"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "MS split为 bonding pairs 和 lone pairs；图要显示 outer electrons only。",
+            "student_trap": "漏 N lone pair；或把 F 画成只两个 lone pairs。",
+            "score_strategy": "Draw F-N=N-F; put three lone pairs on each F and one lone pair on each N; use dots/crosses to distinguish atoms。",
+            "confidence_builder": "dot-cross 题先数价电子，不要凭图感。"
+          },
+          "retrieval_tags": [
+            "dot_cross",
+            "N2F2",
+            "lone_pairs"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q03d_ii",
+          "label": "Q3(d)(ii)",
+          "marks": 1,
+          "command_word": "",
+          "task": "Deduce N hybridisation in N2F2.",
+          "question_goal": "Deduce N hybridisation in N2F2.",
+          "mark_atoms": [
+            "sp2"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "CAIE 这里不按 total bonds count，要按 electron domains/hybrid orbitals。",
+            "student_trap": "看到 double bond 就误写 sp；但 each N still has three regions of electron density。",
+            "score_strategy": "Count regions around N: 3 -> trigonal planar electron arrangement -> sp2。",
+            "confidence_builder": "hybridisation 题：domains 2/3/4 对应 sp/sp2/sp3。"
+          },
+          "retrieval_tags": [
+            "hybridisation",
+            "sp2",
+            "double_bond"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q03d_iii",
+          "label": "Q3(d)(iii)",
+          "marks": 2,
+          "command_word": "",
+          "task": "Draw/describe pi bond between N atoms.",
+          "question_goal": "Draw/describe pi bond between N atoms.",
+          "mark_atoms": [
+            "diagram shows pi orbital",
+            "side-on overlap of two 2p orbitals above/below plane"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "MS 给图示一分，描述一分；文字不能只说 “overlap”。",
+            "student_trap": "画成 head-on overlap（那是 sigma）；或忘记 above/below plane。",
+            "score_strategy": "Draw two p orbitals on adjacent N atoms overlapping sideways; label electron density above and below plane; write side-on overlap of two 2p orbitals。",
+            "confidence_builder": "π bond 题本质是方向：side-on，不是 end-on。"
+          },
+          "retrieval_tags": [
+            "pi_bond",
+            "p_orbital",
+            "side_on_overlap"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        }
+      ]
+    },
+    {
+      "main_question": "Q4",
+      "subpart_count": 7,
+      "total_marks": 11,
+      "subparts": [
+        {
+          "question_id": "9701_22_FM24_Q04a",
+          "label": "Q4(a)",
+          "marks": 2,
+          "command_word": "",
+          "task": "Identify geometrical/optical isomerism for P,Q,R,S.",
+          "question_goal": "Identify geometrical/optical isomerism for P,Q,R,S.",
+          "mark_atoms": [
+            "P geometrical tick",
+            "R and S optical ticks, with Q already given optical"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "CAIE 大题中 Q 已给 optical，剩下要用 structural feature 判断，不是看 molecule complexity。",
+            "student_trap": "把所有含 C=C 都选 geometrical；但只有 each alkene carbon has two different groups 才有 E/Z。把 chiral C 的 implicit H 忘掉。",
+            "score_strategy": "P is but-2-ene type -> geometrical. Q/R/S each contain a carbon bonded to four different groups -> optical。",
+            "confidence_builder": "isomerism 题先问：C=C 两边是否不同？sp3 C 是否四个不同 groups？"
+          },
+          "retrieval_tags": [
+            "stereoisomerism",
+            "geometrical",
+            "optical",
+            "chiral_centre"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q04b_i",
+          "label": "Q4(b)(i)",
+          "marks": 1,
+          "command_word": "",
+          "task": "Give structural formula of Q.",
+          "question_goal": "Give structural formula of Q.",
+          "mark_atoms": [
+            "CH3CHBrCH2CH3"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "Structural formula 要明确 Br on C2，不能只写 molecular formula C4H9Br。",
+            "student_trap": "写 1-bromobutane（not chiral）或只写 C4H9Br。",
+            "score_strategy": "Use optical clue: product must have chiral C. Therefore Q = CH3CHBrCH2CH3。",
+            "confidence_builder": "有机结构题可以用后文 stereoisomerism 信息反推结构。"
+          },
+          "retrieval_tags": [
+            "HBr_addition",
+            "2_bromobutane",
+            "structural_formula"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q04b_ii",
+          "label": "Q4(b)(ii)",
+          "marks": 1,
+          "command_word": "",
+          "task": "Name mechanism for reaction 2 with KCN in ethanol.",
+          "question_goal": "Name mechanism for reaction 2 with KCN in ethanol.",
+          "mark_atoms": [
+            "nucleophilic substitution"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "Mechanism name必须完整；只写 substitution 有风险。",
+            "student_trap": "写 nucleophilic addition（C≡N相关但这里不是 carbonyl）；或写 electrophilic addition。",
+            "score_strategy": "CN- attacks carbon bonded to Br and replaces Br, so mechanism is nucleophilic substitution。",
+            "confidence_builder": "KCN + R-X 是 AS 有机固定触发器：nitrile formation via nucleophilic substitution。"
+          },
+          "retrieval_tags": [
+            "nucleophilic_substitution",
+            "KCN",
+            "halogenoalkane_to_nitrile"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q04b_iii",
+          "label": "Q4(b)(iii)",
+          "marks": 1,
+          "command_word": "",
+          "task": "Complete hydrolysis of R C4H9CN to carboxylic acid.",
+          "question_goal": "Complete hydrolysis of R C4H9CN to carboxylic acid.",
+          "mark_atoms": [
+            "balanced hydrolysis equation"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "CAIE 要 equation completion；acidic hydrolysis product nitrogen becomes NH4+，不是 NH3。",
+            "student_trap": "漏 2H2O；写 NH3 而不是 NH4+；漏 H+。",
+            "score_strategy": "C≡N hydrolyses to COOH; in acid, N becomes NH4+. Balance as C4H9CN + 2H2O + H+ -> C4H9COOH + NH4+。",
+            "confidence_builder": "nitrile hydrolysis 题背“+2H2O + H+ -> acid + NH4+”。"
+          },
+          "retrieval_tags": [
+            "nitrile_hydrolysis",
+            "carboxylic_acid",
+            "NH4"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q04c_i",
+          "label": "Q4(c)(i)",
+          "marks": 2,
+          "command_word": "",
+          "task": "Use M+1 data to show U has 7 carbons.",
+          "question_goal": "Use M+1 data to show U has 7 carbons.",
+          "mark_atoms": [
+            "correct formula/substitution",
+            "6.94/7 conclusion"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "MS 给 calculation route and conclusion 两分；不要只写 “about 7” without formula。",
+            "student_trap": "把 0.55/7.2 倒过来；或忘记除以 1.1。",
+            "score_strategy": "Use n = 100 × 0.55 / (1.1 × 7.2) = 6.94, therefore 7 C atoms。",
+            "confidence_builder": "M+1 题固定套路，不需要分析整个 mass spectrum。"
+          },
+          "retrieval_tags": [
+            "mass_spectrum",
+            "M_plus_1",
+            "carbon_count",
+            "13C"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q04c_ii",
+          "label": "Q4(c)(ii)",
+          "marks": 2,
+          "command_word": "",
+          "task": "Identify functional group in U from IR.",
+          "question_goal": "Identify functional group in U from IR.",
+          "mark_atoms": [
+            "ester identified",
+            "C-O and C=O absorption ranges used"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "CAIE explanation 必须引用 wavenumber ranges，不是只写 “peak shows ester”。",
+            "student_trap": "看到 C=O 就写 carboxylic acid，但没有 broad O-H 2500-3000；或漏 C-O evidence。",
+            "score_strategy": "Locate C=O absorption in ester range and C-O absorption; because single functional group and no carboxylic O-H, identify ester。",
+            "confidence_builder": "IR 判官能团不是看一个峰，而是看“峰组合”。ester = C=O + C-O。"
+          },
+          "retrieval_tags": [
+            "IR",
+            "ester",
+            "C=O",
+            "C-O"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        },
+        {
+          "question_id": "9701_22_FM24_Q04c_iii",
+          "label": "Q4(c)(iii)",
+          "marks": 2,
+          "command_word": "",
+          "task": "Identify T and U from S + T -> ester U + H2O and carbon count.",
+          "question_goal": "Identify T and U from S + T -> ester U + H2O and carbon count.",
+          "mark_atoms": [
+            "T ethanol structure",
+            "U ester structure with 7 carbons"
+          ],
+          "teacher_explanation": "",
+          "decisive_point": "",
+          "common_traps": "",
+          "examiner_intent": "",
+          "score_path": "",
+          "teacher_strategy": {
+            "exam_shortcut": "",
+            "mark_scheme_preference": "CAIE 这里是 synthesis + mass spec + IR 三信息合并，不是单独命名题。",
+            "student_trap": "只认出 ester但不数 carbon；把 T 写 methanol/propane；或画 ester linkage方向错。",
+            "score_strategy": "S has 5 carbons. U has 7 carbons. Therefore T contributes 2 carbons and has single functional group alcohol -> ethanol. Combine S acid part with ethoxy group to draw U。",
+            "confidence_builder": "有机综合题先把证据拆开：reaction type gives functional group; mass spectrum gives carbon count; then draw structure。"
+          },
+          "retrieval_tags": [
+            "esterification",
+            "ethanol",
+            "organic_synthesis",
+            "carbon_count"
+          ],
+          "syllabus_refs": "",
+          "coursebook_refs": "",
+          "definition_refs": ""
+        }
+      ]
+    }
+  ]
+}
