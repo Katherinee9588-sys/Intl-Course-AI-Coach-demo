@@ -189,7 +189,60 @@ function normalizeQuestionRequest(questionId) {
   return value;
 }
 
+function renderTeacherExplanation(report) {
+  if (!teacherExplanationEl) {
+    return;
+  }
 
+  teacherExplanationEl.innerHTML = "";
+
+  const explanation = report.teacher_explanation;
+  const strategy = report.teacher_strategy || {};
+
+  const addBlock = (title, content) => {
+    if (!content) {
+      return;
+    }
+
+    const block = document.createElement("div");
+    block.className = "teacher-block";
+
+    const heading = document.createElement("strong");
+    heading.textContent = title;
+
+    const paragraph = document.createElement("p");
+
+    if (typeof content === "object") {
+      paragraph.textContent = cleanDisplayText(JSON.stringify(content, null, 2));
+    } else {
+      paragraph.textContent = cleanDisplayText(content);
+    }
+
+    block.appendChild(heading);
+    block.appendChild(paragraph);
+    teacherExplanationEl.appendChild(block);
+  };
+
+  if (typeof explanation === "object" && explanation !== null) {
+    addBlock("题目意图", explanation.question_intent);
+    addBlock("老师讲解", explanation.detailed_explanation);
+    addBlock("核心逻辑", explanation.core_logic);
+    addBlock("CAIE 偏好", explanation.caie_preference);
+    addBlock("常见陷阱", explanation.common_trap);
+  } else {
+    addBlock("老师讲解", explanation);
+  }
+
+  addBlock("Exam Shortcut", strategy.exam_shortcut);
+  addBlock("Marking Logic", strategy.mark_scheme_preference);
+  addBlock("Student Trap", strategy.student_trap);
+  addBlock("Score Strategy", strategy.score_strategy);
+  addBlock("Confidence Builder", strategy.confidence_builder);
+
+  if (!teacherExplanationEl.innerHTML.trim()) {
+    teacherExplanationEl.innerHTML = "<p>暂无 teacher explanation。</p>";
+  }
+}
 
 function renderReport(data) {
   const report = data.report;
@@ -204,278 +257,44 @@ function renderReport(data) {
     report.question_id?.split("_Q")[0] ||
     "";
 
-  const questionType = report.question_type || "mcq";
-  const isStructured = questionType === "structured";
-
   questionTitleEl.textContent = questionNumber
     ? `${cleanTitlePaper} · Q${questionNumber}`
     : (report.question_id || "Question");
 
-  officialAnswerEl.textContent = isStructured
-    ? `${report.marks || "-"} marks`
-    : (report.official_answer || "-");
+  officialAnswerEl.textContent = report.official_answer || "-";
 
-  const reportGrid = document.querySelector(".grid");
-  reportGrid.innerHTML = "";
-
-  const questionText = removeLeadingQuestionNumber(
+  questionTextEl.textContent = removeLeadingQuestionNumber(
     report.question_text || "",
     questionNumber
   );
 
-  const optionsHtml = Object.entries(report.options || {})
-    .map(([label, value]) => `
-      <div class="option">${label}. ${cleanDisplayText(value)}</div>
-    `)
-    .join("");
+  renderOptions(report.options || {});
+  renderKnowledgePoints(report.knowledge_points || []);
+  renderLearningMap(report.learning_map || []);
+  renderCurriculumAlignment(report);
 
-  const knowledgeHtml = (report.knowledge_points || [])
-    .map((point) => `<span class="tag">${cleanDisplayText(point)}</span>`)
-    .join("");
+  questionGoalEl.textContent = cleanDisplayText(report.question_goal);
 
-  const retrievalTagsHtml = (report.retrieval_tags || [])
-    .map((point) => `<span class="tag">${cleanDisplayText(point)}</span>`)
-    .join("");
+  // 保留你现在的 teacher strategy 合并逻辑
+  renderTeacherExplanation(report);
 
-  const learningMapHtml = (report.learning_map || [])
-    .map((item, index, arr) => `
-      <span class="path-node">${cleanDisplayText(item)}</span>
-      ${index < arr.length - 1 ? `<span class="path-arrow">→</span>` : ""}
-    `)
-    .join("");
+  decisivePointEl.textContent = cleanDisplayText(report.decisive_point);
+  commonTrapsEl.textContent = cleanDisplayText(report.common_traps);
+  examinerIntentEl.textContent = cleanDisplayText(report.examiner_intent);
+  examStrategyEl.textContent = cleanDisplayText(report.exam_strategy);
 
-  const teacherStrategy = report.teacher_strategy || {};
+  renderSimilarQuestions(report.similar_questions || []);
+  renderSourceTrace(report.source_trace || []);
 
-  const markAtomsHtml = (report.mark_atoms || [])
-    .map((item, index) => `
-      <div class="mark-atom-item">
-        <strong>Mark ${index + 1}</strong>
-        <p>${cleanDisplayText(item)}</p>
-      </div>
-    `)
-    .join("");
+  const visualText = String(report.visual_dependency || report.visual_note || "").toLowerCase();
 
-  const strategyRulesHtml = (report.strategy_rule_hits || [])
-    .slice(0, 4)
-    .map((item) => `
-      <details class="similar-details">
-        <summary>
-          <span class="similar-title">
-            ${cleanDisplayText(item.module || "strategy")} · ${cleanDisplayText(item.rule_id || "rule")}
-          </span>
-          <span class="similar-meta">
-            命中分数：${item.match_score ?? "-"}
-          </span>
-        </summary>
-        <div class="similar-body">
-          <p><strong>触发条件：</strong>${cleanDisplayText(item.trigger) || "暂未标注"}</p>
-          <p><strong>策略规则：</strong>${cleanDisplayText(item.strategy) || "暂未标注"}</p>
-          ${
-            item.exam_preference
-              ? `<p><strong>考试偏好：</strong>${cleanDisplayText(item.exam_preference)}</p>`
-              : ""
-          }
-          ${
-            item.observation
-              ? `<p><strong>实验现象：</strong>${cleanDisplayText(item.observation)}</p>`
-              : ""
-          }
-        </div>
-      </details>
-    `)
-    .join("");
-
-  const similarHtml = (report.similar_questions || [])
-    .slice(0, 4)
-    .map((item) => {
-      const similarQuestionNumber =
-        item.question_number ||
-        (String(item.question_id || "").match(/_Q(\d{1,2})$/i)?.[1]);
-
-      return `
-        <details class="similar-details">
-          <summary>
-            <span class="similar-title">${cleanDisplayText(item.question_id)} · ${cleanDisplayText(item.exam_pattern)}</span>
-            <span class="similar-meta">${cleanDisplayText(item.reason)} ｜ 答案：${item.official_answer || "-"}</span>
-          </summary>
-          <div class="similar-body">
-            <p><strong>题目预览：</strong>${removeLeadingQuestionNumber(item.question_text || "", similarQuestionNumber)}</p>
-            <p><strong>题目目标：</strong>${cleanDisplayText(item.question_goal) || "暂未标注"}</p>
-            <p><strong>决定性点：</strong>${cleanDisplayText(item.decisive_point) || "暂未标注"}</p>
-            <p><strong>易错点：</strong>${cleanDisplayText(item.common_traps) || "暂未标注"}</p>
-            <button class="open-report-button" data-open-question="${item.question_id}">打开完整报告</button>
-          </div>
-        </details>
-      `;
-    })
-    .join("");
-
-  const sourceTraceHtml = (report.source_trace || [])
-    .map((item) => `
-      <div class="source-item">
-        <strong>${cleanDisplayText(item.source_type)} · ${cleanDisplayText(item.status)}</strong>
-        <p>${cleanDisplayText(item.usage)}</p>
-      </div>
-    `)
-    .join("");
-
-  reportGrid.innerHTML = `
-    <section class="card wide industrial-section">
-      <p class="eyebrow">Input Layer</p>
-      <h3>${isStructured ? "大题理解" : "题目理解"}</h3>
-
-      <div class="mini-grid">
-        <div>
-          <strong>当前题目</strong>
-          <p>${cleanTitlePaper} · Q${questionNumber || "-"}</p>
-        </div>
-        <div>
-          <strong>${isStructured ? "题型 / 分值" : "官方答案"}</strong>
-          <p class="answer-inline">
-            ${
-              isStructured
-                ? `Structured · ${report.marks || "-"} marks`
-                : (report.official_answer || "-")
-            }
-          </p>
-        </div>
-      </div>
-
-      <h4>${isStructured ? "Subpart Task" : "Question Text"}</h4>
-      <p>${cleanDisplayText(questionText)}</p>
-
-      ${
-        report.has_visual
-          ? `<p class="visual-notice">这是一道依赖图表/图片的题目，当前 MVP 已保留 visual-dependent 标记，后续接入图片切片与图像理解。</p>`
-          : ""
-      }
-
-      ${
-        isStructured
-          ? `
-            <h4>Retrieval Tags</h4>
-            <div>${retrievalTagsHtml || knowledgeHtml || "暂无检索标签"}</div>
-          `
-          : `
-            <h4>Options</h4>
-            <div>${optionsHtml || "暂无结构化选项"}</div>
-
-            <h4>Knowledge Points</h4>
-            <div>${knowledgeHtml || "暂无考点标签"}</div>
-          `
-      }
-
-      ${
-        learningMapHtml
-          ? `
-            <h4>Learning Map</h4>
-            <div class="learning-path">${learningMapHtml}</div>
-          `
-          : ""
-      }
-    </section>
-
-    <section class="card wide industrial-section">
-      <p class="eyebrow">Core Explanation Layer</p>
-      <h3>${isStructured ? "官方得分点" : "标准解析"}</h3>
-
-      <div class="core-answer-box">
-        <span>${isStructured ? "Marks" : "Official Answer"}</span>
-        <strong>${isStructured ? (report.marks || "-") : (report.official_answer || "-")}</strong>
-      </div>
-
-      <h4>这题到底在问什么</h4>
-      <p>${cleanDisplayText(report.question_goal) || "暂未标注"}</p>
-
-      ${
-        isStructured
-          ? `
-            <h4>Mark Atoms / 官方得分点</h4>
-            <div class="mark-atoms-box">
-              ${markAtomsHtml || "<p>暂无 mark atoms。</p>"}
-            </div>
-          `
-          : `
-            <h4>老师讲解</h4>
-            <p>${cleanDisplayText(report.teacher_explanation) || "暂无 teacher explanation"}</p>
-          `
-      }
-
-      <div class="mini-grid">
-        <div>
-          <h4>决定性点</h4>
-          <p>${cleanDisplayText(report.decisive_point) || cleanDisplayText(teacherStrategy.exam_shortcut) || "暂未标注"}</p>
-        </div>
-        <div>
-          <h4>常见陷阱</h4>
-          <p>${cleanDisplayText(report.common_traps) || cleanDisplayText(teacherStrategy.student_trap) || "暂未标注"}</p>
-        </div>
-      </div>
-
-      <h4>Examiner Intent</h4>
-      <p>${cleanDisplayText(report.examiner_intent) || "暂未标注"}</p>
-    </section>
-
-    <section class="card wide industrial-section">
-      <p class="eyebrow">Exam Intelligence Layer</p>
-      <h3>${isStructured ? "大题得分策略" : "考试策略"}</h3>
-
-      <div class="strategy-item">
-        <strong>Exam Shortcut</strong>
-        <p>${cleanDisplayText(teacherStrategy.exam_shortcut) || "暂未标注"}</p>
-      </div>
-
-      <div class="strategy-item">
-        <strong>Marking Logic</strong>
-        <p>${cleanDisplayText(teacherStrategy.mark_scheme_preference || report.mark_scheme_preference) || "暂未标注"}</p>
-      </div>
-
-      <div class="strategy-item">
-        <strong>Student Trap</strong>
-        <p>${cleanDisplayText(teacherStrategy.student_trap || report.student_trap) || "暂未标注"}</p>
-      </div>
-
-      <div class="strategy-item">
-        <strong>${isStructured ? "Score Path" : "Score Strategy"}</strong>
-        <p>${cleanDisplayText(teacherStrategy.score_strategy || report.score_path || report.score_strategy) || "暂未标注"}</p>
-      </div>
-
-      <div class="strategy-item">
-        <strong>Confidence Builder</strong>
-        <p>${cleanDisplayText(teacherStrategy.confidence_builder) || "暂未标注"}</p>
-      </div>
-
-      ${
-        strategyRulesHtml
-          ? `
-            <h4>Matched Strategy Rules</h4>
-            ${strategyRulesHtml}
-          `
-          : ""
-      }
-    </section>
-
-    <section class="card wide industrial-section collapsed-section">
-      <details>
-        <summary>展开：相似题与来源追踪</summary>
-
-        <h4>Similar Exam Patterns</h4>
-        ${similarHtml || "<p>当前 MVP 数据集中暂未找到高置信相似题。</p>"}
-
-        <h4>Source Trace</h4>
-        ${sourceTraceHtml || "<p>暂无来源追踪。</p>"}
-      </details>
-    </section>
-  `;
-
-  document.querySelectorAll("[data-open-question]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const questionId = button.getAttribute("data-open-question");
-      questionInput.value = questionId;
-      loadQuestion(questionId);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  });
+  if (report.has_visual === true && report.visual_note) {
+    visualNoticeEl.textContent = cleanDisplayText(report.visual_note);
+    visualNoticeEl.style.display = "block";
+  } else {
+    visualNoticeEl.textContent = "";
+    visualNoticeEl.style.display = "none";
+  }
 }
 
 async function loadStructuredPaper(paperId, mainQuestion = "Q1") {
@@ -638,122 +457,167 @@ function renderStructuredPaper(paper, activeMainQuestion = "Q1") {
   });
 }
 
-async function runDemoPipeline() {
-  const query = ocrQueryInput.value.trim();
-
-  if (!query) {
-    alert("Please enter OCR/text query for this MVP demo.");
+function setPipelineStatus(steps) {
+  if (!pipelineStatus) {
     return;
   }
 
-  analyzeImageButton.disabled = true;
-  analyzeImageButton.textContent = "Analyzing...";
+  pipelineStatus.innerHTML = "";
 
-  searchResultsEl.innerHTML = "";
+  (steps || []).forEach((step) => {
+    const item = document.createElement("div");
+    item.className = step.done ? "pipeline-step done" : "pipeline-step";
 
-  setPipelineStatus([
-    { label: "Image received / text query accepted", done: true },
-    { label: "OCR text prepared", done: false },
-    { label: "Searching structured question bank", done: false },
-    { label: "Ranking candidate questions", done: false },
-    { label: "Opening best matched Exam Intelligence Report", done: false }
-  ]);
+    const icon = document.createElement("span");
+    icon.textContent = step.done ? "✓" : "•";
 
-  await wait(400);
+    const label = document.createElement("p");
+    label.textContent = step.label || String(step);
 
-  setPipelineStatus([
-    { label: "Image received / text query accepted", done: true },
-    { label: "OCR text prepared", done: true },
-    { label: "Searching structured question bank", done: false },
-    { label: "Ranking candidate questions", done: false },
-    { label: "Opening best matched Exam Intelligence Report", done: false }
-  ]);
+    item.appendChild(icon);
+    item.appendChild(label);
+    pipelineStatus.appendChild(item);
+  });
+}
 
-  const response = await fetch(`${API_BASE}/search?q=${encodeURIComponent(query)}&limit=5`);
+async function runDemoPipeline() {
+  const query = (ocrQueryInput.value || "").trim();
+
+  if (!query) {
+    setPipelineStatus([
+      {
+        label: "等待输入",
+        detail: "请先上传题目图片，或在 OCR/Text Query 中输入题干关键词。",
+        status: "running"
+      }
+    ]);
+    return;
+  }
+
+  const baseSteps = [
+    {
+      label: "接收题目输入",
+      detail: "系统已读取图片 OCR / 手动输入文本。",
+      status: "running"
+    },
+    {
+      label: "构建检索查询",
+      detail: "提取关键词、化学术语、数字条件与题型信号。",
+      status: "pending"
+    },
+    {
+      label: "匹配结构化题库",
+      detail: "在 official paper + mark scheme + teacher layer 中查找最相似题目。",
+      status: "pending"
+    },
+    {
+      label: "锁定最佳候选题",
+      detail: "根据 topic overlap、question intent 与 retrieval tags 排序。",
+      status: "pending"
+    },
+    {
+      label: "生成 Exam Intelligence Report",
+      detail: "输出题目理解、标准解析、考试策略与相似题提示。",
+      status: "pending"
+    }
+  ];
+
+  setPipelineStatus(baseSteps);
+  await wait(260);
+
+  baseSteps[0].status = "done";
+  baseSteps[1].status = "running";
+  setPipelineStatus(baseSteps);
+  await wait(260);
+
+  const normalizedQuery = query
+    .replace(/\s+/g, " ")
+    .replace(/[|]/g, " ")
+    .trim();
+
+  baseSteps[1].status = "done";
+  baseSteps[1].detail = `Query: ${normalizedQuery}`;
+  baseSteps[2].status = "running";
+  setPipelineStatus(baseSteps);
+  await wait(260);
+
+  const response = await fetch(`${API_BASE}/search?q=${encodeURIComponent(normalizedQuery)}`);
 
   if (!response.ok) {
-    analyzeImageButton.disabled = false;
-    analyzeImageButton.textContent = "Analyze Question";
-    alert("Search failed. Please check whether the FastAPI backend is running on port 8000.");
-    return;
+    throw new Error(`Search API failed: ${response.status}`);
   }
 
   const data = await response.json();
+  const results = data.results || [];
 
-  setPipelineStatus([
-    { label: "Image received / text query accepted", done: true },
-    { label: "OCR text prepared", done: true },
-    { label: "Searching structured question bank", done: true },
-    { label: "Ranking candidate questions", done: false },
-    { label: "Opening best matched Exam Intelligence Report", done: false }
-  ]);
+  renderSearchResults(results);
 
-  renderSearchResults(data.results || []);
+  baseSteps[2].status = "done";
+  baseSteps[2].detail = `已检索到 ${results.length} 个候选题。`;
 
-  await wait(400);
-
-  if (data.results && data.results.length > 0) {
-    const bestMatch = data.results[0];
-
-    setPipelineStatus([
-      { label: "Image received / text query accepted", done: true },
-      { label: "OCR text prepared", done: true },
-      { label: "Searching structured question bank", done: true },
-      { label: "Ranking candidate questions", done: true },
-      { label: `Best match found: ${bestMatch.question_id}`, done: true }
-    ]);
-
-    questionInput.value = bestMatch.question_id;
-    await loadQuestion(bestMatch.question_id);
-  } else {
-    setPipelineStatus([
-      { label: "Image received / text query accepted", done: true },
-      { label: "OCR text prepared", done: true },
-      { label: "Searching structured question bank", done: true },
-      { label: "No confident match found in current MVP bank", done: true },
-      { label: "Try a more specific keyword query", done: false }
-    ]);
+  if (!results.length) {
+    baseSteps[3].status = "running";
+    baseSteps[3].detail = "暂未找到高置信匹配，请尝试输入更具体的题干关键词。";
+    setPipelineStatus(baseSteps);
+    return;
   }
 
-  analyzeImageButton.disabled = false;
-  analyzeImageButton.textContent = "Analyze Question";
+  const best = results[0];
+
+  baseSteps[3].status = "running";
+  baseSteps[3].detail = `Best Match: ${best.question_id} · score ${best.match_score ?? "-"}`;
+  setPipelineStatus(baseSteps);
+  await wait(300);
+
+  baseSteps[3].status = "done";
+  baseSteps[4].status = "running";
+  setPipelineStatus(baseSteps);
+  await wait(250);
+
+  questionInput.value = best.question_id;
+  await loadQuestion(best.question_id);
+
+  baseSteps[4].status = "done";
+  baseSteps[4].detail = `已生成 ${best.paper_label || ""} Q${best.question_number || ""} 的考试智能报告。`;
+  setPipelineStatus(baseSteps);
 }
 
 
 function renderSearchResults(results) {
-  searchResultsEl.innerHTML = "";
-
-  if (!results || results.length === 0) {
-    searchResultsEl.textContent = "No matching question found in the current MVP bank.";
+  if (!searchResults) {
     return;
   }
 
-  results.forEach((item, index) => {
-    const block = document.createElement("div");
-    block.className = "search-result-item";
+  searchResults.innerHTML = "";
 
-    const title = document.createElement("strong");
-    title.textContent = `${index + 1}. ${item.paper_label} · Q${item.question_number} | ${item.question_id}`;
+  if (!results || !results.length) {
+    searchResults.innerHTML = `
+      <div class="search-result-card">
+        <strong>暂无高置信匹配</strong>
+        <p>请尝试输入更完整的题干关键词，例如 reagent、compound name、calculation condition。</p>
+      </div>
+    `;
+    return;
+  }
 
-    const meta = document.createElement("p");
-    meta.textContent = `Answer: ${item.official_answer} | Difficulty: ${item.difficulty_score || "-"} / ${item.difficulty_label || "unrated"} | Match score: ${item.match_score}`;
-    const tags = document.createElement("p");
-    tags.textContent = `Topics: ${(item.knowledge_points || []).join(", ")}`;
+  results.slice(0, 4).forEach((item, index) => {
+    const card = document.createElement("button");
+    card.className = index === 0 ? "search-result-card best" : "search-result-card";
 
-    const button = document.createElement("button");
-    button.textContent = "Open Report";
-    button.addEventListener("click", () => {
+    card.innerHTML = `
+      <span>${index === 0 ? "Best Match" : "Candidate " + (index + 1)}</span>
+      <strong>${item.paper_label || ""} · Q${item.question_number || ""}</strong>
+      <p>${item.preview || item.question_goal || ""}</p>
+      <small>match score: ${item.match_score ?? "-"}</small>
+    `;
+
+    card.addEventListener("click", async () => {
       questionInput.value = item.question_id;
-      loadQuestion(item.question_id);
+      await loadQuestion(item.question_id);
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    block.appendChild(title);
-    block.appendChild(meta);
-    block.appendChild(tags);
-    block.appendChild(button);
-
-    searchResultsEl.appendChild(block);
+    searchResults.appendChild(card);
   });
 }
 
@@ -950,11 +814,6 @@ if (openSelectedPaperButton) {
 }
 
 
-analyzeImageButton.addEventListener("click", () => {
-  runDemoPipeline();
-});
-
-
 imageUpload.addEventListener("change", async () => {
   const file = imageUpload.files[0];
 
@@ -966,6 +825,17 @@ imageUpload.addEventListener("change", async () => {
   const imageUrl = URL.createObjectURL(file);
   imagePreview.src = imageUrl;
   imagePreview.style.display = "block";
+
+  const selectedPaperValue = paperSelect.value;
+
+  if (isStructuredPaperValue(selectedPaperValue)) {
+    setPipelineStatus([
+      { label: "Image preview generated", done: true },
+      { label: "Structured Paper 2 image search is planned", done: false },
+      { label: "Current MVP supports grouped Q1-Q4 browsing for Paper 2", done: false }
+    ]);
+    return;
+  }
 
   await runOcrFromImage(file);
 });
@@ -1002,6 +872,105 @@ loadPapers().then(async () => {
   loadQuestion("q2");
 });
 
+// ==============================
+// Hard bind OCR / Text Search
+// ==============================
+
+function bindSearchControls() {
+  console.log("Binding OCR/Text search controls");
+
+  if (!analyzeImageButton) {
+    console.error("analyzeImageButton not found");
+    return;
+  }
+
+  analyzeImageButton.onclick = async () => {
+    console.log("Search button clicked");
+
+    const originalText = analyzeImageButton.textContent;
+    analyzeImageButton.textContent = "Analyzing...";
+    analyzeImageButton.disabled = true;
+
+    const selectedPaperValue = paperSelect.value;
+
+    try {
+      if (isStructuredPaperValue(selectedPaperValue)) {
+        setPipelineStatus([
+          { label: "Structured Paper 2 selected", done: true },
+          { label: "Paper 2 uses grouped Q1-Q4 subpart browsing in current MVP", done: true },
+         { label: "Photo search for structured papers is reserved for the next pipeline", done: false }
+        ]);
+        return;
+      }
+
+      await runDemoPipeline();
+    } catch (error) {
+      console.error("runDemoPipeline failed:", error);
+      setPipelineStatus([
+        { label: "OCR/Text query received", done: true },
+        { label: "Search pipeline failed", done: false },
+        { label: String(error.message || error), done: false }
+      ]);
+    } finally {
+      analyzeImageButton.textContent = originalText || "Search from OCR/Text";
+      analyzeImageButton.disabled = false;
+    }
+  };
+
+  if (!imageUpload) {
+    console.error("imageUpload not found");
+    return;
+  }
+
+  imageUpload.onchange = async () => {
+    console.log("Image upload changed");
+
+    const file = imageUpload.files && imageUpload.files[0];
+
+    if (!file) {
+      imagePreview.style.display = "none";
+      return;
+    }
+
+    const imageUrl = URL.createObjectURL(file);
+    imagePreview.src = imageUrl;
+    imagePreview.style.display = "block";
+
+    const selectedPaperValue = paperSelect.value;
+
+    if (isStructuredPaperValue(selectedPaperValue)) {
+      setPipelineStatus([
+        { label: "Image preview generated", done: true },
+        { label: "Structured Paper 2 image search is planned", done: false },
+        { label: "Current MVP supports grouped Q1-Q4 browsing for Paper 2", done: true }
+      ]);
+      return;
+    }
+
+    try {
+      if (typeof runOcrFromImage === "function") {
+        await runOcrFromImage(file);
+      } else {
+        setPipelineStatus([
+          { label: "Image preview generated", done: true },
+          { label: "OCR function not found", done: false },
+          { label: "Please type keywords into OCR/Text Query manually", done: false }
+        ]);
+      }
+    } catch (error) {
+      console.error("OCR failed:", error);
+      setPipelineStatus([
+        { label: "Image preview generated", done: true },
+        { label: "OCR failed", done: false },
+        { label: String(error.message || error), done: false }
+      ]);
+    }
+  };
+}
+
+bindSearchControls();
+
+
 function renderLearningMap(items) {
   learningMapEl.innerHTML = "";
 
@@ -1025,6 +994,61 @@ function renderLearningMap(items) {
   });
 }
 
+function renderCurriculumAlignment(report) {
+  if (!curriculumAlignmentEl) {
+    return;
+  }
+
+  curriculumAlignmentEl.innerHTML = "";
+
+  const items = [
+    {
+      title: "Coursebook References",
+      value: report.coursebook_refs
+    },
+    {
+      title: "Syllabus References",
+      value: report.syllabus_refs
+    },
+    {
+      title: "Definition References",
+      value: report.definition_refs
+    },
+    {
+      title: "Difficulty Profile",
+      value: report.difficulty_score
+        ? `Overall: ${report.difficulty_score} / ${report.difficulty_label || "medium"}`
+        : ""
+    },
+    {
+      title: "Difficulty Reason",
+      value: report.difficulty_reason
+    }
+  ];
+
+  items.forEach((item) => {
+    if (!item.value) {
+      return;
+    }
+
+    const block = document.createElement("div");
+    block.className = "curriculum-item";
+
+    const title = document.createElement("strong");
+    title.textContent = item.title;
+
+    const content = document.createElement("p");
+    content.textContent = cleanDisplayText(item.value);
+
+    block.appendChild(title);
+    block.appendChild(content);
+    curriculumAlignmentEl.appendChild(block);
+  });
+
+  if (!curriculumAlignmentEl.innerHTML.trim()) {
+    curriculumAlignmentEl.innerHTML = "<p>暂无 curriculum alignment。</p>";
+  }
+}
 
 function renderSimilarQuestions(items) {
   similarQuestionsEl.innerHTML = "";
@@ -1114,5 +1138,55 @@ function renderSourceTrace(items) {
     block.appendChild(title);
     block.appendChild(usage);
     sourceTraceEl.appendChild(block);
+  });
+}
+
+console.log("APP JS LOADED - 0701 SEARCH FIX");
+
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function setPipelineStatus(steps) {
+  if (!pipelineStatus) {
+    return;
+  }
+
+  pipelineStatus.innerHTML = "";
+
+  (steps || []).forEach((step, index) => {
+    const status = step.status || (step.done ? "done" : "pending");
+
+    const item = document.createElement("div");
+    item.className = `pipeline-step ${status}`;
+
+    const icon = document.createElement("span");
+    icon.className = "pipeline-icon";
+
+    if (status === "done") {
+      icon.textContent = "✓";
+    } else if (status === "running") {
+      icon.textContent = "●";
+    } else {
+      icon.textContent = index + 1;
+    }
+
+    const content = document.createElement("div");
+    content.className = "pipeline-content";
+
+    const label = document.createElement("strong");
+    label.textContent = step.label || String(step);
+
+    content.appendChild(label);
+
+    if (step.detail) {
+      const detail = document.createElement("p");
+      detail.textContent = step.detail;
+      content.appendChild(detail);
+    }
+
+    item.appendChild(icon);
+    item.appendChild(content);
+    pipelineStatus.appendChild(item);
   });
 }
